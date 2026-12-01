@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Solución PA-07 - Informática Industrial y Comunicaciones</title>
+
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 1.8cm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: #000000;
+      line-height: 1.35;
+      font-size: 10.5pt;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 16px 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      margin: 0 auto 18px auto;
+      padding: 14mm 18mm 18mm 18mm;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-content {
+      flex: 1 0 auto;
+    }
+
+    pre.code-block {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 8.6pt;
+      line-height: 1.28;
+      background-color: #f8fafc;
+      border: 1px solid #000000;
+      padding: 10px 12px;
+      margin: 0;
+      white-space: pre;
+      overflow-x: auto;
+      color: #000000;
+    }
+
+    .kw { font-weight: bold; color: #002B49; }
+    .pp { font-weight: bold; color: #1e3a8a; }
+    .cm { color: #475569; font-style: italic; }
+    .st { color: #0f5132; }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="a4-page">
+    <div class="page-content">
+      <pre class="code-block"><span class="pp">#include &lt;stdio.h&gt;</span>
+<span class="pp">#include "UserLibSimulator.h"</span>   <span class="cm">// O la cabecera de la práctica con ReadAD / WriteDO / temporización</span>
+
+<span class="pp">#define N_MUESTRAS      3</span>
+<span class="pp">#define TM_MS           100</span>
+
+<span class="pp">#define ADC_MIN         0.0f</span>
+<span class="pp">#define ADC_MAX         1023.0f</span>
+<span class="pp">#define V_MIN           0.0f</span>
+<span class="pp">#define V_MAX           5.0f</span>
+<span class="pp">#define R_CARGA         250.0f</span>      <span class="cm">// Ohmios</span>
+<span class="pp">#define PRESION_MIN_BAR 0.0f</span>        <span class="cm">// Límite inferior del rango (4 mA -&gt; 0.0 bar)</span>
+<span class="pp">#define PRESION_MAX_BAR 100.0f</span>      <span class="cm">// Límite superior del rango (20 mA -&gt; 100.0 bar)</span>
+
+<span class="pp">#define BIT_ALARMA      (1 &lt;&lt; 2)</span>    <span class="cm">// Bit 2 de la salida digital</span>
+
+<span class="cm">// Variables compartidas entre la interrupción temporizada y main()</span>
+<span class="kw">float</span> muestras[N_MUESTRAS] = {0.0f, 0.0f, 0.0f};
+<span class="kw">float</span> umbral = 50.0f;
+<span class="kw">int</span>   salida_do = 0;
+
+<span class="cm">// Escalado lineal genérico de x en [xmin, xmax] a y en [ymin, ymax]</span>
+<span class="kw">float</span> relLineal(<span class="kw">float</span> x, <span class="kw">float</span> xmin, <span class="kw">float</span> xmax, <span class="kw">float</span> ymin, <span class="kw">float</span> ymax)
+{
+    <span class="kw">float</span> m = (ymax - ymin) / (xmax - xmin);
+    <span class="kw">float</span> n = ymin - m * xmin;
+    <span class="kw">return</span> m * x + n;
+}
+
+<span class="cm">// Convierte cuentas del canal A/D 1 a presión en bares mediante relación lineal</span>
+<span class="kw">float</span> LeerPresionBar(<span class="kw">void</span>)
+{
+    <span class="kw">int</span> cuentas = ReadAD(1);
+    <span class="kw">float</span> voltios = relLineal((<span class="kw">float</span>)cuentas, ADC_MIN, ADC_MAX, V_MIN, V_MAX);
+    <span class="kw">float</span> corriente_ma = (voltios / R_CARGA) * 1000.0f;
+
+    <span class="cm">// Escalado lineal: 4.0 mA -&gt; PRESION_MIN_BAR, 20.0 mA -&gt; PRESION_MAX_BAR</span>
+    <span class="kw">return</span> relLineal(corriente_ma, 4.0f, 20.0f, PRESION_MIN_BAR, PRESION_MAX_BAR);
+}
+
+<span class="cm">// Desplaza los elementos de una tabla hacia la derecha para liberar la posición 0</span>
+<span class="kw">void</span> DesplazaTabla(<span class="kw">float</span> t[], <span class="kw">int</span> n)
+{
+    <span class="kw">for</span> (<span class="kw">int</span> i = n - 1; i &gt; 0; i--) {
+        t[i] = t[i - 1];
+    }
+}
+
+<span class="cm">// Rutina ejecutada periódicamente cada Tm = 100 ms</span>
+<span class="kw">void</span> TimerSensor(<span class="kw">void</span>)
+{
+    <span class="cm">// Desplazar histórico de muestras para incorporar la lectura más reciente en [0]</span>
+    DesplazaTabla(muestras, N_MUESTRAS);
+    muestras[0] = LeerPresionBar();
+
+    <span class="cm">// Calcular la media de las N últimas muestras</span>
+    <span class="kw">float</span> suma = 0.0f;
+    <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; N_MUESTRAS; i++) {
+        suma += muestras[i];
+    }
+    <span class="kw">float</span> media = suma / (<span class="kw">float</span>)N_MUESTRAS;
+
+    <span class="cm">// Activar o desactivar el bit 2 sin alterar el resto de bits del puerto</span>
+    <span class="kw">if</span> (media &gt; umbral) {
+        salida_do |= BIT_ALARMA;
+    } <span class="kw">else</span> {
+        salida_do &amp;= ~BIT_ALARMA;
+    }
+
+    WriteDO(salida_do);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">float</span> nuevo_umbral;
+
+    <span class="cm">// Configuración del temporizador periódico de 100 ms asociado a TimerSensor()</span>
+    SetTimerInterrupt(0, TM_MS, TimerSensor);
+
+    <span class="kw">while</span> (1) {
+        printf(<span class="st">"Nuevo umbral de presion (bar): "</span>);
+        scanf(<span class="st">"%f"</span>, &amp;nuevo_umbral);
+        umbral = nuevo_umbral;
+    }
+
+    <span class="kw">return</span> 0;
+}</pre>
+    </div>
+  </section>
+
+</body>
+</html>

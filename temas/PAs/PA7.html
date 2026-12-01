@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>PA-07: Media Móvil e Interrupción Temporizada</title>
+
+  <!-- MathJax para el renderizado exacto de las ecuaciones LaTeX -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 2cm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: #000000;
+      line-height: 1.48;
+      font-size: 10.5pt;
+      background: #e9e9e9;
+      margin: 0;
+      padding: 24px 0;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      margin: 0 auto;
+      padding: 15mm 20mm 24mm 20mm;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Encabezado Superior con Logos */
+    header {
+      width: 100%;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 9px;
+    }
+
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .header-table td {
+      vertical-align: middle;
+      padding: 0;
+    }
+
+    .logo-img {
+      max-height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    /* Ficha Técnica de la Asignatura */
+    .metadata-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      margin-bottom: 16px;
+      border: 1px solid #000000;
+    }
+
+    .metadata-table td {
+      border: 1px solid #000000;
+      padding: 4px 8px;
+      vertical-align: middle;
+    }
+
+    .metadata-table td strong {
+      font-weight: bold;
+    }
+
+    /* Título de la Práctica */
+    .practice-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.2pt;
+      font-weight: bold;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    /* Enunciado y Texto */
+    .problem-statement {
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .problem-statement p {
+      margin: 6px 0;
+    }
+
+    /* Esquema del sistema sin recuadro */
+    .diagram-area {
+      margin: 12px 0 16px 0;
+      text-align: center;
+    }
+
+    /* Listas jerárquicas estilo guion de clase */
+    .pa-list {
+      list-style: none;
+      margin: 8px 0 14px 0;
+      padding-left: 16px;
+    }
+
+    .pa-list > li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .pa-list > li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 9pt;
+    }
+
+    .pa-list ul {
+      list-style: none;
+      margin-top: 5px;
+      margin-bottom: 6px;
+      padding-left: 18px;
+    }
+
+    .pa-list ul > li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .pa-list ul > li::before {
+      content: "o";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .section-subtitle {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      font-weight: bold;
+      margin: 14px 0 8px 0;
+    }
+
+    .trace-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 18px 0;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 9.8pt;
+    }
+
+    .trace-table th, .trace-table td {
+      border: 1px solid #000000;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .trace-table th {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.8pt;
+      font-weight: bold;
+      background: #f5f5f5;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .a4-page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PÁGINA 1: ENUNCIADO, ESQUEMA Y TRAZA ================= -->
+  <div class="a4-page">
+
+    <!-- ENCABEZADO SUPERIOR CON DOS LOGOS -->
+    <header>
+      <table class="header-table">
+        <tr>
+          <td style="width: 50%; text-align: left;">
+            <img src="../../assets/img/tema0/logoisa.png" alt="Logo ISA" class="logo-img">
+          </td>
+          <td style="width: 50%; text-align: right;">
+            <img src="../../assets/img/tema0/logoUniovi.png" alt="Logo Universidad de Oviedo" class="logo-img" style="margin-left: auto;">
+          </td>
+        </tr>
+      </table>
+    </header>
+
+    <!-- FICHA TÉCNICA (METADATOS) -->
+    <table class="metadata-table">
+      <tr>
+        <td style="width: 50%;"><strong>ASIGNATURA:</strong> Informática Industrial y Comunicaciones</td>
+        <td style="width: 50%;"><strong>CENTRO:</strong> Escuela Politécnica de Ingeniería de Gijón</td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>PROFESORADO:</strong> Sara Roos Hoefgeest, José Mª Enguita, Victor M. González</td>
+      </tr>
+    </table>
+
+    <!-- TÍTULO DE LA PRÁCTICA -->
+    <div class="practice-title">
+      PA-07: SUPERVISIÓN DE PRESIÓN EN LÍNEA CON MEDIA MÓVIL E INTERRUPCIONES.
+    </div>
+
+    <!-- ENUNCIADO -->
+    <div class="problem-statement">
+      <p>
+        En una línea de impulsión hidráulica se dispone de un sensor de presión, conectado a una entrada analógica de 10 bits 0/5V según el esquema de la figura.
+        Se desea supervisar la presión de trabajo para evitar disparos falsos por picos eléctricos de corta duración.
+        Para ello se emplea un filtro de media móvil de \( N = 3 \) muestras ejecutado cada \( T_m = 100\text{ ms} \) en una rutina de interrupción (<code>TimerSensor</code>), mientras el operador puede ajustar por teclado desde <code>main</code> el umbral de sobrepresión.
+      </p>
+      <p>
+        Funciones disponibles: <code>int ReadAD(int canal)</code> (devuelve cuentas A/D) y <code>void WriteDO(int valor)</code> (escribe en las salidas digitales).
+      </p>
+    </div>
+
+    <!-- ESQUEMA LIMPIO DEL SISTEMA (SIN RECUADRO NI INTERIOR DE COMPUTADOR) -->
+    <div class="diagram-area">
+      <svg viewBox="0 0 650 175" style="width: 100%; max-height: 170px; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Esquema hardware del sensor de presión, resistencia de carga, canal A/D 1, computador y salida digital">
+        <defs>
+          <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7f7f7f"/>
+          </marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f5597"/>
+          </marker>
+        </defs>
+
+        <!-- Etiqueta rango del transmisor -->
+        <rect x="10" y="8" width="158" height="20" fill="#ffffff" stroke="#888888" stroke-width="0.9"/>
+        <text x="89" y="21" font-family="Arial, sans-serif" font-size="7.6" fill="#222222" text-anchor="middle">Sensor presión: 0–100 bar, 4–20 mA</text>
+
+        <!-- Cuerpo del sensor de presión industrial -->
+        <g transform="translate(22, 38)">
+          <!-- Racor roscado izquierdo -->
+          <rect x="0" y="14" width="14" height="10" fill="#bfbfbf" stroke="#595959" stroke-width="1"/>
+          <line x1="4" y1="14" x2="4" y2="24" stroke="#595959" stroke-width="0.8"/>
+          <line x1="8" y1="14" x2="8" y2="24" stroke="#595959" stroke-width="0.8"/>
+          <!-- Tuerca hexagonal -->
+          <rect x="14" y="9" width="10" height="20" fill="#a6a6a6" stroke="#404040" stroke-width="1"/>
+          <!-- Cuerpo cilíndrico metálico -->
+          <rect x="24" y="11" width="38" height="16" fill="#d9d9d9" stroke="#595959" stroke-width="1"/>
+          <!-- Conector eléctrico DIN negro -->
+          <rect x="62" y="7" width="22" height="24" rx="2" fill="#262626" stroke="#000000" stroke-width="1"/>
+          <rect x="68" y="31" width="10" height="7" fill="#404040" stroke="#000000" stroke-width="0.8"/>
+        </g>
+
+        <!-- Display de Presión -->
+        <text x="58" y="88" font-family="Arial, sans-serif" font-size="8" fill="#000000" text-anchor="middle">Presión</text>
+        <rect x="28" y="92" width="52" height="18" fill="#a9e2c4" stroke="#388e3c" stroke-width="1"/>
+        <text x="76" y="105" font-family="Courier New, monospace" font-size="10.5" font-weight="bold" fill="#003311" text-anchor="end">60.0</text>
+        <text x="84" y="105" font-family="Arial, sans-serif" font-size="8" fill="#000000">(bar)</text>
+
+        <!-- Línea de corriente Ip hacia nodo y resistencia R -->
+        <line x1="106" y1="57" x2="294" y2="57" stroke="#8c8c8c" stroke-width="3.5" marker-end="url(#arr-gray)"/>
+
+        <!-- Display Corriente Ip (mA) -->
+        <rect x="122" y="47" width="48" height="17" fill="#a9e2c4" stroke="#388e3c" stroke-width="1"/>
+        <text x="166" y="59" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#003311" text-anchor="end">13.6</text>
+        <text x="146" y="75" font-family="Arial, sans-serif" font-size="7.8" fill="#000000" text-anchor="middle">Ip (mA)</text>
+
+        <!-- Nodo de derivación y Resistencia R = 250 Ohm a masa -->
+        <circle cx="222" cy="57" r="4.5" fill="#8c8c8c"/>
+        <line x1="222" y1="57" x2="222" y2="80" stroke="#8c8c8c" stroke-width="3"/>
+        <rect x="215" y="80" width="14" height="34" fill="#8c8c8c" stroke="#595959" stroke-width="1"/>
+        <text x="236" y="102" font-family="Arial, sans-serif" font-size="8.2" fill="#000000" transform="rotate(-90 236 102)" text-anchor="middle">R=250Ω</text>
+        <line x1="222" y1="114" x2="222" y2="132" stroke="#8c8c8c" stroke-width="3"/>
+        <!-- Símbolo de masa -->
+        <line x1="210" y1="132" x2="234" y2="132" stroke="#8c8c8c" stroke-width="2.2"/>
+        <line x1="214" y1="137" x2="230" y2="137" stroke="#8c8c8c" stroke-width="2"/>
+        <line x1="218" y1="142" x2="226" y2="142" stroke="#8c8c8c" stroke-width="1.8"/>
+
+        <!-- Display Tensión U_AD (V) -->
+        <text x="222" y="21" font-family="Arial, sans-serif" font-size="7.8" fill="#000000" text-anchor="middle">Uad1</text>
+        <rect x="196" y="25" width="48" height="17" fill="#a9e2c4" stroke="#388e3c" stroke-width="1"/>
+        <text x="240" y="37" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#003311" text-anchor="end">3.40</text>
+        <text x="248" y="37" font-family="Arial, sans-serif" font-size="8" fill="#000000">(V)</text>
+
+        <!-- Bloque Computador vacío (solo marco y módulos E/S) -->
+        <text x="385" y="14" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#000000" text-anchor="middle">Computador</text>
+        <polyline points="325,48 325,18 445,18 445,48" fill="none" stroke="#000000" stroke-width="1.2"/>
+        <polyline points="325,120 325,166 445,166 445,120" fill="none" stroke="#000000" stroke-width="1.2"/>
+
+        <!-- Canal 1 A/D 10 bits -->
+        <rect x="304" y="48" width="38" height="72" fill="#4472c4" stroke="#2f5597" stroke-width="1.2"/>
+        <text x="320" y="84" font-family="Arial, sans-serif" font-size="7.8" font-weight="bold" fill="#ffffff" text-anchor="middle" transform="rotate(-90 320 84)">Canal 1</text>
+        <text x="331" y="84" font-family="Arial, sans-serif" font-size="7.2" fill="#ffffff" text-anchor="middle" transform="rotate(-90 331 84)">A/D 10 bits</text>
+
+        <!-- Flecha interna A/D -->
+        <line x1="344" y1="84" x2="365" y2="84" stroke="#2f5597" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+        <!-- Salida digital 0 (8 bits) a la derecha del computador -->
+        <rect x="426" y="48" width="38" height="72" fill="#4472c4" stroke="#2f5597" stroke-width="1.2"/>
+        <text x="442" y="84" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle" transform="rotate(-90 442 84)">Salida digital</text>
+        <text x="453" y="84" font-family="Arial, sans-serif" font-size="7.2" fill="#ffffff" text-anchor="middle" transform="rotate(-90 453 84)">(8 bits)</text>
+
+        <!-- Flecha hacia indicadores de salida -->
+        <line x1="466" y1="84" x2="494" y2="84" stroke="#2f5597" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+        <!-- Columna de 8 bits de salida -->
+        <text x="515" y="20" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#000000" text-anchor="middle">Salida digital</text>
+        <g transform="translate(498, 28)">
+          <rect x="0" y="0" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="11" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 7</text>
+
+          <rect x="0" y="15" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="26" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 6</text>
+
+          <rect x="0" y="30" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="41" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 5</text>
+
+          <rect x="0" y="45" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="56" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 4</text>
+
+          <rect x="0" y="60" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="71" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 3</text>
+
+          <!-- Bit 2: BIT_ALARMA activo en verde -->
+          <rect x="0" y="75" width="34" height="15" fill="#00e600" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="86" font-family="Arial, sans-serif" font-size="7.6" font-weight="bold" fill="#000000">Bit 2 (BIT_ALARMA)</text>
+
+          <rect x="0" y="90" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="101" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 1</text>
+
+          <rect x="0" y="105" width="34" height="15" fill="#4a452a" stroke="#1f1f1f" stroke-width="1"/>
+          <text x="40" y="116" font-family="Arial, sans-serif" font-size="7.5" fill="#000000">Bit 0</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- CONDICIONES DE FUNCIONAMIENTO -->
+    <div class="problem-statement">
+      <p><strong>Las condiciones de funcionamiento son:</strong></p>
+      <ul class="pa-list">
+        <li>
+          Desde <code>main</code> se configura con <code>SetTimerInterrupt(0, TM_MS, TimerSensor);</code> una interrupción temporizada cada \( T_m = 100\text{ ms} \) asociada a <code>TimerSensor()</code>, mientras el programa principal pide periódicamente el umbral por teclado.
+        </li>
+        <li>
+          En cada interrupción temporizada se realizará el filtrado de la presión mediante:
+          <ul>
+            <li>
+              Leer la nueva muestra del canal A/D <code>1</code> y escalarla a presión en bares.
+            </li>
+            <li>
+              El cálculo de la presión media de las \( N \) últimas muestras:
+              <p style="text-align: center; margin: 8px 0;">
+                \( \text{media} = \frac{1}{N} \sum_{i=0}^{N-1} \text{muestras}[i] \)
+              </p>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Si <code>media &gt; umbral</code>, se activará el bit 2 de la salida digital sin alterar el resto de bits del puerto; en caso contrario, se desactivará.
+        </li>
+      </ul>
+    </div>
+
+    <!-- TABLA DE TRAZA PARA CLASE -->
+    <div class="section-subtitle">Traza de ejemplo (<code>umbral = 50.0 bar</code>, \( N = 3 \), partiendo de <code>muestras = {0.0, 0.0, 0.0}</code>):</div>
+    <table class="trace-table">
+      <thead>
+        <tr>
+          <th style="width: 13%;">Ciclo</th>
+          <th style="width: 20%;">Presión leída (bar)</th>
+          <th style="width: 25%;"><code>muestras</code></th>
+          <th style="width: 17%;">Media (\( N=3 \))</th>
+          <th style="width: 25%;">Alarma (<code>media &gt; 50</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 (100 ms)</td>
+          <td>\( 60.0 \)</td>
+          <td><code>{60.0, 0.0, 0.0}</code></td>
+          <td>\( 20.0 \)</td>
+          <td><code>0</code> (Apagada)</td>
+        </tr>
+        <tr>
+          <td>2 (200 ms)</td>
+          <td>\( 90.0 \)</td>
+          <td><code>{90.0, 60.0, 0.0}</code></td>
+          <td>\( 50.0 \)</td>
+          <td><code>0</code> (Apagada)</td>
+        </tr>
+        <tr>
+          <td>3 (300 ms)</td>
+          <td>\( 90.0 \)</td>
+          <td><code>{90.0, 90.0, 60.0}</code></td>
+          <td>\( 80.0 \)</td>
+          <td><code>1</code> (Activa)</td>
+        </tr>
+        <tr>
+          <td>4 (400 ms)</td>
+          <td>\( 30.0 \)</td>
+          <td><code>{30.0, 90.0, 90.0}</code></td>
+          <td>\( 70.0 \)</td>
+          <td><code>1</code> (Activa)</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</body>
+</html>

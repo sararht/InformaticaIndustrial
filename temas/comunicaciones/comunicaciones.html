@@ -1728,13 +1728,11 @@ err = bind(sock, (struct sockaddr*)&amp;add_local, sizeof(struct sockaddr_in));<
               <div style="background: #f8fafc; border-left: 3px solid #0284c7; padding: 5px 9px; border-radius: 4px;">
                 <div style="font-weight: 700; color: #0369a1; margin-bottom: 2px;">Enviar datos</div>
                 <div style="margin-bottom: 2px;"><code>ssize_t sendto(int sockfd, const void *buf, size_t len, int flags, const struct sockaddr *dest_add, socklen_t add_len);</code></div>
-                <div><code>ssize_t send(int sockfd, const void *buf, size_t len, int flags);</code></div>
               </div>
 
               <!-- Recibir -->
               <div style="background: #f8fafc; border-left: 3px solid #0ea5e9; padding: 5px 9px; border-radius: 4px;">
                 <div style="font-weight: 700; color: #0284c7; margin-bottom: 2px;">Recibir datos</div>
-                <div style="margin-bottom: 2px;"><code>ssize_t recv(int sockfd, void *buf, size_t len, int flags);</code></div>
                 <div><code>ssize_t recvfrom(int sockfd, void *buf, size_t len, int flags, struct sockaddr *src_addr, socklen_t *addrlen);</code></div>
               </div>
 
@@ -1753,7 +1751,6 @@ err = bind(sock, (struct sockaddr*)&amp;add_local, sizeof(struct sockaddr_in));<
             </strong>
             <ul style="list-style-type: '▪ '; margin: 0; padding-left: 14px; font-size: 0.59em; line-height: 1.35; color: #334155;">
               <li>Con el mismo socket se pueden enviar mensajes a diferentes destinatarios (incluso a varios con la dirección IP <em>broadcast</em>).</li>
-              <li>No hay seguridad de que los datos hayan llegado aunque <code>err == 0</code>.</li>
               <li>Si se envían varios mensajes, no hay seguridad del orden de llegada (pueden seguir rutas distintas).</li>
               <li>Si el mensaje es demasiado grande, es responsabilidad del remitente trocearlo y enviarlo, y del receptor componer los trozos.</li>
             </ul>
@@ -1773,6 +1770,7 @@ err = bind(sock, (struct sockaddr*)&amp;add_local, sizeof(struct sockaddr_in));<
             </strong>
             <ul style="list-style-type: '▪ '; margin: 0; padding-left: 14px; font-size: 0.54em; line-height: 1.32; color: #334155;">
               <li>
+
                 <strong>Establecimiento de conexión: modelo cliente/servidor.</strong>
                 <ul style="list-style-type: '– '; margin: 1px 0 2px 0; padding-left: 14px;">
                   <li><strong>Cliente:</strong> solicitante de una conexión (ej. navegador web).</li>
@@ -1783,7 +1781,12 @@ err = bind(sock, (struct sockaddr*)&amp;add_local, sizeof(struct sockaddr_in));<
               <li>Sólo se pueden enviar y recibir datos con el destinatario conectado.</li>
               <li>Se asegura la llegada de los mensajes y su orden.</li>
               <li>Se trocean y recomponen automáticamente los mensajes grandes.</li>
+           
             </ul>
+                                  <div style="background: #f8fafc; border-left: 3px solid #0284c7; padding: 4px 8px; border-radius: 4px; font-size: 0.5em; line-height: 1.3; margin-bottom: 4px;">
+              <div><strong>Enviar:</strong> <code>ssize_t send(int sockfd, const void *buf, size_t len, int flags);</code></div>
+              <div><strong>Recibir:</strong> <code>ssize_t recv(int sockfd, void *buf, size_t len, int flags);</code></div>
+            </div>
           </div>
 
           <!-- Tarjetas Inferiores: Lado Cliente vs Lado Servidor -->
@@ -1830,6 +1833,8 @@ conn = accept(sock, (struct sockaddr*)&amp;addr_cliente, &amp;len);</code></pre>
           </div>
         </div>
       </section>
+
+
 
 
 

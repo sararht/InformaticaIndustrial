@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Trabajo Curso 2026/2027 - Informática Industrial y Comunicaciones</title>
+
+  <!-- MathJax para el renderizado exacto de ecuaciones y notación matemática -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 1.5cm 1.8cm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: #000000;
+      line-height: 1.32;
+      font-size: 10.5pt;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 16px 0;
+    }
+
+    /* Contenedor de página DIN A4 */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      margin: 0 auto 18px auto;
+      padding: 14mm 18mm 18mm 18mm;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+      margin-bottom: 0;
+    }
+
+    .page-content {
+      flex: 1 0 auto;
+    }
+
+    /* Encabezado institucional Universidad de Oviedo */
+    header.doc-header {
+      width: 100%;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #000000;
+    }
+
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .header-table td {
+      vertical-align: middle;
+      padding: 0;
+    }
+
+    .univ-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      color: #000000;
+      text-transform: uppercase;
+      margin: 0;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .dept-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #000000;
+      margin: 2px 0 0 0;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .doc-main-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 10px 0 12px 0;
+      letter-spacing: 0.4px;
+    }
+
+    h2.section-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      margin: 12px 0 6px 0;
+      color: #000000;
+    }
+
+    h3.subsection-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      font-weight: bold;
+      margin: 10px 0 4px 0;
+      color: #000000;
+    }
+
+    p {
+      margin: 5px 0;
+      text-align: justify;
+    }
+
+    ul.clean-list {
+      margin: 4px 0 8px 0;
+      padding-left: 20px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 3px;
+      text-align: justify;
+    }
+
+    /* Imagen del esquema del simulador a ancho completo */
+    .sim-figure {
+      margin: 8px 0 10px 0;
+      width: 100%;
+    }
+
+    .sim-figure img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Tablas técnicas y de especificaciones */
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 9pt;
+    }
+
+    table.spec-table th,
+    table.spec-table td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    table.spec-table th {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      background-color: #f3f4f6;
+    }
+
+    /* Bloques de código */
+    pre.code-block {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 8.5pt;
+      background: #f8fafc;
+      border: 1px solid #000000;
+      padding: 6px 8px;
+      margin: 6px 0 8px 0;
+      line-height: 1.28;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .cmd-list {
+      margin: 4px 0 8px 0;
+      padding-left: 16px;
+      font-size: 9.5pt;
+    }
+
+    .cmd-list li {
+      margin-bottom: 3px;
+    }
+
+    .cmd-tag {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 9pt;
+    }
+
+    .example-box {
+      border: 1px solid #000000;
+      background: #f9fafb;
+      padding: 6px 10px;
+      margin: 8px 0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 8.5pt;
+      line-height: 1.3;
+    }
+
+    .warning-banner {
+      border: 1px solid #000000;
+      background: #f3f4f6;
+      padding: 8px 10px;
+      margin: 10px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* Pie de página de cada hoja A4 */
+    footer.page-footer {
+      flex-shrink: 0;
+      margin-top: 10px;
+      padding-top: 5px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .footer-left {
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .footer-right {
+      font-size: 8.5pt;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <div class="doc-main-title">TRABAJO CURSO 2026/2027</div>
+
+      <h2 class="section-title">1. Introducción</h2>
+      <p>Realizar un programa para el control de posición y velocidad de un motor DC.</p>
+      <p>El programa será realizado en modo consola, utilizando Qt Creator bajo Sistema Operativo Windows.</p>
+      <p>Se utilizará como sistema a controlar el simulador de sistema mecatrónico Feedback actualizado (descargar y utilizar según información en apartado 5-Descargas).</p>
+
+      <h2 class="section-title">2. Especificaciones</h2>
+      <p>El trabajo consistirá en desarrollar el software necesario para controlar en lazo cerrado la posición o la velocidad de un motor de corriente continua, según el esquema indicado en la figura.</p>
+
+      <div class="sim-figure">
+        <img src="../../assets/img/interfaz.png" alt="Esquema del simulador mecatrónico Feedback y sistema de control">
+      </div>
+
+      <p>El motor es accionado mediante una señal PWM 0-5V que activa un amplificador de -12 a 12 V. Un relé conectado al bit 0 de la salida digital DO permite que la tensión amplificada alcance la entrada del motor.</p>
+      <p>Se dispone de sensores analógicos para la velocidad y posición de la rueda movida por el motor a través de una correa (relación de transmisión 1:8).</p>
+      <p>Un freno manual simula la variación de las condiciones de carga del motor.</p>
+      <p>El funcionamiento deseado es el siguiente:</p>
+      <p>&#9744; Mediante los interruptores de entrada digital, conectados al puerto DI, el usuario podrá establecer en cualquier momento las siguientes condiciones de funcionamiento:</p>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">1</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 16%;">Bit peso</th>
+            <th style="width: 84%;">Selección</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>7, 6, 5, 4</strong></td>
+            <td>
+              Establecer modo de control del motor (en todos los casos, se debe asegurar que la tensión de alimentación al motor está en el rango -12 a 12V):<br>
+              &#9744; \(DI_7\) activado: parar el motor (aplicar tensión 0V, no modificar relé)<br>
+              &#9744; \(DI_7\) no activado: calcular tensión de control (no modificar relé)
+              <ul class="clean-list" style="margin-top: 4px;">
+                <li>&#9744; \(DI_4\) activado: aplicar directamente tensión al motor (Cadena Abierta: OPEN LOOP)</li>
+                <li>&#9744; \(DI_4\) no activado: calcular tensión a aplicar al motor (Cadena Cerrada):
+                  <ul class="clean-list">
+                    <li>&#9744; \(DI_6\) no activado: usar regulador RZ</li>
+                    <li>&#9744; \(DI_6\) activado: cada pulsación de \(DI_5\) cambia el modo de control:
+                      <ul class="clean-list">
+                        <li>Por defecto, control todo/nada con \(U = \pm 2\text{V}\) (modo posición) ó \(\Delta U = \pm 0.05\text{V}\) (modo velocidad)</li>
+                        <li>Control proporcional con \(K = 0.05\text{ V/deg}\) (modo posición) o proporcional-integral con \(K = 0.05\text{ V/rpm}\) (modo velocidad)</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Si está activado: realizar el desplazamiento por el camino más corto (sólo en control de posición, según indicaciones en punto 5 de PL-8)</td>
+          </tr>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Si está activado: gestión del problema de paso por \(180^\circ\) (sólo en control de posición, según indicaciones en punto 5 de PL-8)</td>
+          </tr>
+          <tr>
+            <td><strong>0</strong></td>
+            <td>Reservado modo limpia-parabrisas (ampliación opcional 4).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>&#9744; Mediante salidas digitales hacia indicadores luminosos, conectados al puerto DO, se indicará:</p>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 16%;">Bit peso</th>
+            <th style="width: 44%;">Significado</th>
+            <th style="width: 40%;">Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>Motor girando a izquierda</td>
+            <td>Activación LED</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>Motor girando a derecha</td>
+            <td>Activación LED</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>Modo actual: control de posición</td>
+            <td>Parpadeo LED 0.5 seg</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Modo actual: control de velocidad</td>
+            <td>Parpadeo LED 0.5 seg</td>
+          </tr>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Procesando SLEEP: no se aceptan comandos</td>
+            <td>Activación LED</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>&#9744; Mediante salida digital hacia la bobina de un relé conectada al puerto DO, se permitirá que la tensión amplificada alcance al motor.</p>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 16%;">Bit peso</th>
+            <th style="width: 44%;">Significado</th>
+            <th style="width: 40%;">Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0</strong></td>
+            <td>Permitir la activación del motor</td>
+            <td>Valor 1: motor activo<br>Valor 0: motor inactivo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>&#9744; Mediante teclado, el usuario podrá introducir en cualquier momento los siguientes comandos, que deben producir el efecto indicado:</p>
+      <ul class="cmd-list">
+        <li><span class="cmd-tag">POS=valor_en_grados</span> &rarr; cambia a modo control posición; la posición consigna es la indicada en el comando.</li>
+        <li><span class="cmd-tag">POS=POT</span> &rarr; cambia a modo control posición; la posición consigna es fijada por potenciómetro.</li>
+        <li><span class="cmd-tag">VEL=valor_en_rpm</span> &rarr; cambia a modo control velocidad; la velocidad consigna es la indicada en el comando.</li>
+        <li><span class="cmd-tag">VEL=POT</span> &rarr; cambia a modo control velocidad; la velocidad consigna es fijada por potenciómetro (\(-180^\circ = -40\text{ rpm}\), \(180^\circ = +40\text{ rpm}\)).</li>
+        <li><span class="cmd-tag">TENSION=valor_en_V</span> &rarr; establece la tensión a aplicar al motor en modo Cadena Abierta: OPEN LOOP (\(DI_4\) activo).</li>
+        <li><span class="cmd-tag">RELAY=ON/OFF</span> &rarr; activa (ON) / desactiva (OFF) el bit \(DO_0\) que actúa sobre la bobina del relé que corta el paso de tensión al motor.</li>
+      </ul>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">2</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 3 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <ul class="cmd-list">
+        <li><span class="cmd-tag">RZ=[b<sub>0</sub>,b<sub>1</sub>,...,b<sub>m</sub>]/[a<sub>0</sub>,a<sub>1</sub>,...,a<sub>n</sub>]</span> &rarr; cambia el regulador del lazo de control para el modo activo (posición/velocidad). Los polinomios del regulador podrán tener cualquier longitud. Los valores de cada polinomio podrán estar separados indistintamente por comas y/o por espacios. Se aplicarán los reguladores por defecto del anexo si no se ha introducido este comando.</li>
+        <li><span class="cmd-tag">SLEEP=valor_en_ms</span> &rarr; detener la lectura y ejecución de comandos durante el tiempo indicado (activar bit \(DO_1\) durante el tiempo de espera).</li>
+        <li><span class="cmd-tag">FILE=init.txt</span> &rarr; Leer línea por línea el archivo indicado, ejecutando los comandos indicados en las líneas correspondientes. Un ejemplo de archivo de prueba se encuentra en el apartado 5.</li>
+      </ul>
+
+      <p>Los nombres de comando se introducirán siempre en mayúscula.</p>
+      <p>El programa debe admitir que el usuario introduzca uno o varios espacios entre las palabras.</p>
+      <p>El programa guardará en un archivo de texto "comandos.log" los comandos introducidos junto a su fecha y hora, ej: <code>08/12/2017 - 13:12:05 &gt;&gt; POS = 45</code></p>
+
+      <p>Periódicamente, por interrupción del temporizador (\(T_m = 100\text{ ms}\)), se ejecutará un paso de un lazo de control, que deberá calcular la tensión \(um_k\) a aplicar al motor (unidades: V de entrada al motor) en ese instante según el algoritmo siguiente:</p>
+
+      <ul class="clean-list">
+        <li>&#9744; Desplazamiento de tablas temporales: \(e_k\), \(um_k\), \(pos_k\).</li>
+        <li>&#9744; Detección del modo de funcionamiento deseado según el estado de las E/S digitales.</li>
+        <li>&#9744; Si relé motor (estado \(DO_0\)) no activado: no hacer nada</li>
+        <li>&#9744; Si modo parar motor (estado \(DI_7\)): \(um_k = 0\)</li>
+        <li>&#9744; Si modo arrancar (estado \(DI_7\)) + open loop (estado \(DI_4\)): \(um_k =\) tensión indicada en el último comando TENSION.</li>
+        <li>&#9744; Si modo arrancar (estado \(DI_7\)) + closed loop (estado \(DI_4\)):
+          <ul class="clean-list">
+            <li>&#9744; Obtención de la referencia (de comando de usuario o de potenciómetro en el simulador, según último tipo de referencia introducido por comando).</li>
+            <li>&#9744; Lectura de la posición actual del motor en grados y de la velocidad en rpm.</li>
+            <li>&#9744; Corrección de la posición del motor si procede, en función de \(DI_1\) (sólo modo de control de posición - POS)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">3</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 4 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <ul class="clean-list">
+        <li>&#9744; Cálculo del error actual (según modo POS/VEL); corrección del error si procede en función de \(DI_2\) (sólo modo de control de posición - POS).</li>
+        <li>&#9744; Cálculo de acción \(um_k\) (en voltios) a través del algoritmo adecuado al tipo de control según estado de DIs y última activación de \(DI_5\).</li>
+        <li>&#9744; Cálculo y generación de señal PWM para cambiar la entrada del motor a partir del valor um calculada.</li>
+        <li>&#9744; Escritura en display LCD de la información relevante según el modo de control: valores de consigna y posición/velocidad actual, tipo control (RZ/TN/P/...).</li>
+        <li>&#9744; Activación de los indicadores luminosos correspondientes.</li>
+      </ul>
+
+      <p>Es posible utilizar la función siguiente para ajustar el tamaño de la ventana de comandos, de forma que resulten más cómodas las pruebas:</p>
+
+      <pre class="code-block">void SetConsoleSize(int rows_total, int cols_total, int rows_seen, int cols_seen)
+{
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    COORD const bufferSize = {cols_total, rows_total};
+    SMALL_RECT const windowRect = {0, 0, cols_seen - 1, rows_seen - 1};
+    SMALL_RECT const minimal_window = {0, 0, 1, 1};
+    SetConsoleWindowInfo(hConsole, TRUE, &amp;minimal_window);
+    SetConsoleScreenBufferSize(hConsole, bufferSize);
+    SetConsoleWindowInfo(hConsole, TRUE, &amp;windowRect);
+}
+
+main()
+{
+    SetConsoleSize(60, 120, 24, 40);
+}</pre>
+
+      <p>&#9744; Las funciones siguientes permiten que la E/S de consola se realice en la misma pantalla del simulador, resultado más cómodo para las pruebas. La ayuda de ambas se encuentra en la ayuda general del simulador:</p>
+
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <td style="width: 34%; font-family: 'Courier New', monospace; font-weight: bold;">Simulator_Console_GetString()</td>
+            <td style="width: 66%;">Espera cadena introducida en la línea inferior de la consola de la página web del simulador</td>
+          </tr>
+          <tr>
+            <td style="font-family: 'Courier New', monospace; font-weight: bold;">Simulator_Console_Printf() &rarr;</td>
+            <td>Escribe el texto (con formato similar a printf) en la consola de la página web del simulador</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Si se utiliza esta opción, indicarlo mediante un texto en la propia consola al inicio del programa:</p>
+      <pre class="code-block">Simulator_Console_Printf("Introduzca comandos en esta consola\n");</pre>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">4</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 5 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <h2 class="section-title">3. Requerimientos de programación</h2>
+      <ul class="clean-list">
+        <li>&#9744; Dar nombres adecuados a variables, constantes y funciones, que reflejen claramente su cometido en el programa.</li>
+        <li>&#9744; Realizar funciones para las partes del programa que puedan ser reutilizables.</li>
+        <li>&#9744; Utilizar interrupciones para la temporización de control.</li>
+        <li>&#9744; Incluir en la cabecera de cada función comentario que informe sobre su tarea, sus parámetros, valor devuelto, y otras consideraciones (asignación dinámica de memoria que debe liberar el llamador, modificación de variables apuntadas por puntero, uso de variables globales).</li>
+        <li>&#9744; Utilizar <code>#define</code> para las constantes no triviales que sean necesarias.</li>
+        <li>&#9744; Definir y utilizar <code>struct RZ</code> para manejar los datos de cada regulador: tablas a,b y sus tamaños.</li>
+        <li>&#9744; Realizar el programa en al menos 3 módulos de código fuente (con sus correspondientes archivos de encabezado):
+          <ul class="clean-list">
+            <li>&#9744; <code>principal.c</code> (sólo main).</li>
+            <li>&#9744; <code>rutinacontrol.c</code> (función de servicio de la temporización del lazo de control, y funciones necesarias únicamente para ella).</li>
+            <li>&#9744; <code>funciones_auxiliares.c</code> (resto de funciones a utilizar).</li>
+          </ul>
+        </li>
+        <li>&#9744; Utilizar asignación dinámica de memoria para las tablas cuyo tamaño no se conozca en tiempo de compilación.</li>
+      </ul>
+
+      <h2 class="section-title">4. Calificación</h2>
+      <p>La calificación del trabajo se realizará del modo siguiente:</p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 76%;">Contenido del trabajo</th>
+            <th style="width: 24%;">Calificación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>El trabajo cumple las especificaciones del apartado 2 funcionando correctamente y con una programación adecuada (uso de funciones, asignación dinámica de memoria, etc.) según lo indicado en el apartado 3.</td>
+            <td><strong>6 ptos</strong></td>
+          </tr>
+          <tr>
+            <td>El trabajo cumple las especificaciones del apartado 2, pero tiene algunos problemas leves de funcionamiento o de programación inadecuada.</td>
+            <td><strong>5 ptos</strong></td>
+          </tr>
+          <tr>
+            <td>Faltan algunos contenidos, y/o algunos problemas de funcionamiento o programación inadecuada son más graves.</td>
+            <td><strong>4 ptos</strong><br>(compensable)</td>
+          </tr>
+          <tr>
+            <td>El trabajo no cumple las especificaciones del apartado 2, o tiene graves fallos de funcionamiento o de concepto, o partes sustanciales han sido copiadas.</td>
+            <td><strong>0...3 ptos</strong><br>(repetir)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Las siguientes adiciones sumarán calificación hasta 12/10</p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 82%;">Contenido adicional</th>
+            <th style="width: 18%;"></th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td style="width: 82%;">
+              Si el switch de peso 3 está activo, no utilizar los sensores analógicos de velocidad y posición. En este caso, la posición se obtendrá a través de la cuenta de encóder. El encóder es de 64 pulsos por vuelta. Hay que tener en cuenta que está situado en el eje del motor (relación de transmisión 1:8 respecto al eje de salida) y que al ser en cuadratura genera 4 cuentas por pulso.<br>
+              La velocidad se obtendrá por derivación de la señal de posición. ¡¡¡ Atención a las unidades !!! (\(\text{deg/ms} \neq \text{rpm}\))
+            </td>
+            <td style="width: 18%;"><strong>+2 pts</strong></td>
+          </tr>
+        <tr>
+            <td>
+              Si se produce la activación del pulsador \(DI_0\) durante más de 3 segundos, comenzar un movimiento alternativo de \(-70^\circ\) a \(+70^\circ\) (estilo limpiaparabrisas). Se termina este modo cuando se activa el pulsador \(DI_0\) dos veces seguidas en el periodo de 3 segundos.
+            </td>
+            <td><strong>+2 pts</strong></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ==================== PÁGINA 6 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+
+
+      <table class="spec-table">
+                <thead>
+          <tr>
+            <th style="width: 82%;">Contenido adicional</th>
+            <th style="width: 18%;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+
+          <tr>
+            <td>
+              <strong>Ampliación de comunicaciones por sockets TCP:</strong><br>
+              Implementar cliente TCP mediante sockets y soporte para los comandos de red:<br>
+              &bull; <code>CONNECT=direc. ip / puerto</code> &rarr; Conecta un socket cliente TCP con el servidor de la dirección y puerto indicados. Usar para pruebas:<br>
+              &nbsp;&nbsp;Dirección IP: <strong>156.35.152.87</strong><br>
+              &nbsp;&nbsp;Puerto: <strong>52323</strong><br>
+              &bull; <code>USER=UOxxxxxx</code> &rarr; Identifica al cliente TCP para que el servidor le envíe comandos cada 5seg, y realice un "log" de la actividad. Utilizar usuario UO de cada alumno para que quede registrada su actividad. Una vez identificado, el servidor enviará periódicamente comandos que deben ser ejecutados.<br>
+              &bull; <code>SEND=STOP | RESTART</code> &rarr; Envía comando al servidor TCP para que deje de enviar datos, o que vuelva a enviarlos.<br>
+              &bull; <code>DISCONNECT</code> &rarr; Desconecta el cliente TCP.
+            </td>
+            <td><strong>+2 pts</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">4.1. Control de copia</h3>
+      <p>El trabajo es individual, y por tanto el contenido entregado debe ser original de cada alumno, reflejando su desarrollo a lo largo de las prácticas de la asignatura.</p>
+      <p>Existen métodos para determinar con un alto grado de certeza si el trabajo es original o ha sido copiado/modificado a partir del trabajo de un compañero.</p>
+      <p>En caso de duda se podrá convocar al alumno a una sesión en la que deberá ejecutar su programa en modo depuración y comprobar junto al profesor su funcionamiento.</p>
+      <p>El trabajo será rechazado (y por tanto la convocatoria suspensa) en caso de detectarse la copia de cualquier parte del mismo.</p>
+      <p>El examen evaluará lo realizado en el trabajo, por lo que la copia redundará también en baja calificación en el examen.</p>
+
+      <div class="warning-banner">
+        NO MERECE LA PENA ARRIESGARSE. REALICE EL TRABAJO DE FORMA INDIVIDUAL. SI TIENE DUDAS, CONSULTE PRESENCIALMENTE O POR E-MAIL A SU (S) PROFESOR(ES).
+      </div>
+    </div>
+
+     <h2 class="section-title">5. Descargas</h2>
+
+      <ul class="clean-list">
+        <li>Archivo <code>init.txt</code> para pruebas. El programa debe ser capaz de ejecutar los contenidos de este archivo.</li>
+        <li>Programa <code>Example.bat</code> &rarr; contiene un ejemplo de funcionamiento con todas las ampliaciones.</li>
+      </ul>
+
+      <h2 class="section-title">6. Entrega</h2>
+      <p>Comprimir únicamente los archivos de código fuente y encabezados (.c y .h) en un archivo (.zip ó .rar) con el nombre y apellidos del alumno.</p>
+      <p>Enviar el archivo comprimido por e-mail a la dirección: <code>jalvarez@isa.uniovi.es</code>, indicando en el campo "Asunto" el texto "Trabajo IIyC24-25 Alumno Apellidos, Nombre".</p>
+      <p>Si se ha(n) realizado alguna(s) ampliación (es), debe indicarse en el cuerpo del e-mail para que sea(n) evaluada(s).</p>
+      <p>Fechas límite de entrega:<br>
+      <code>http://isa.uniovi.es/~ialvarez/Curso/infindycom/trabajos.shtml</code><br>
+      Las indicadas en la página de la asignatura:</p>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">6</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 7 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+     
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">7</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 8 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <h2 class="section-title">Anexo: reguladores</h2>
+      <p>Los siguientes reguladores serán aplicados por defecto, si no se introduce ningún otro a través del comando RZ.</p>
+
+      <h3 class="subsection-title">REGULADOR POR DEFECTO EN MODO POSICION:</h3>
+      <p style="text-align: center;">
+        $$R(z)=\frac{U(z)}{E(z)}=\frac{b_{0}+b_{1}\cdot z^{-1}+...+b_{m}\cdot z^{-m}}{1+a_{1}\cdot z^{-1}+...+a_{n}\cdot z^{-n}}$$
+      </p>
+      <p style="text-align: center;">
+        $$e_{k}=c_{k}-y_{k}$$
+        $$u_{k}=b_{0}\cdot e_{k}+b_{1}\cdot e_{k-1}+...+b_{m}\cdot e_{k-m}-(a_{1}\cdot u_{k-1}+...+a_{n}\cdot u_{k-n})$$
+      </p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">Parámetro</th>
+            <th style="width: 70%;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\(Tm\)</td><td>\(100\text{ ms}\)</td></tr>
+          <tr><td>\(m\)</td><td>\(1\)</td></tr>
+          <tr><td>\(b_0\)</td><td>\(0.15\text{ V/deg}\)</td></tr>
+          <tr><td>\(b_1\)</td><td>\(-0.11\text{ V/deg}\)</td></tr>
+          <tr><td>\(n\)</td><td>\(1\)</td></tr>
+          <tr><td>\(a_1\)</td><td>\(-0.43\)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">REGULADOR POR DEFECTO EN MODO VELOCIDAD:</h3>
+      <p style="text-align: center;">
+        $$R(z)=\frac{U(z)}{E(z)}=\frac{b_{0}+b_{1}\cdot z^{-1}+...+b_{m}\cdot z^{-m}}{1+a_{1}\cdot z^{-1}+...+a_{n}\cdot z^{-n}}$$
+      </p>
+      <p style="text-align: center;">
+        $$u_{k}=b_{0}\cdot e_{k}+b_{1}\cdot e_{k-1}+...+b_{m}\cdot e_{k-m}-(a_{1}\cdot u_{k-1}+...+a_{n}\cdot u_{k-n})$$
+      </p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Parámetro</th>
+            <th style="width: 30%;">Valor</th>
+            <th style="width: 20%;">Parámetro</th>
+            <th style="width: 30%;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\(Tm\)</td><td>\(100\text{ ms}\)</td><td>\(b_1\)</td><td>\(-9.3\text{ V/rpm}\)</td></tr>
+          <tr><td>\(m\)</td><td>\(2\)</td><td>\(b_2\)</td><td>\(3.48\text{ V/rpm}\)</td></tr>
+          <tr><td>\(b_0\)</td><td>\(6.0\text{ V/rpm}\)</td><td>\(n\)</td><td>\(3\)</td></tr>
+          <tr><td>\(a_1\)</td><td>\(-0.3\)</td><td>\(a_2\)</td><td>\(-0.78\)</td></tr>
+          <tr><td>\(a_3\)</td><td>\(0.08\)</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">OTROS REGULADORES:</h3>
+      <p>Si se desean calcular / aplicar otros reguladores, la función de transferencia del sistema motor es, en unidades del Sistema Internacional (S.I.):</p>
+      <p style="text-align: center;">
+        $$G_{\Omega motS,I.}(s)=\frac{\Omega_{mot}(s)}{U(s)}=\frac{\text{rad/s}}{\text{V}}=\frac{K_{t}}{(Js+B)(Ls+R)+K_{e}\cdot K_{t}}$$
+      </p>
+
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <td>\(K_t = 0.01\text{ N}\cdot\text{m/A}\)</td>
+            <td>\(J = 0.0025\text{ Kg}\cdot\text{m}^2\)</td>
+            <td>\(B = 0.001\text{ N}\cdot\text{m}\cdot\text{s}\)</td>
+            <td>\(L = 0.1\text{ H}\)</td>
+            <td>\(R = 5\ \Omega\)</td>
+            <td>\(K_e = 0.01\text{ V}\cdot\text{s/rad}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Teniendo en cuenta las unidades, y que hay una relación de 1:8 entre el eje del motor y la salida, se pueden utilizar las funciones de transferencia para calcular los reguladores continuos con Matlab:</p>
+      <p style="text-align: center;">
+        $$G_{\Omega disk,rpm}(s)=\frac{\Omega_{disk}(s)}{U(s)}=\frac{\text{rpm}}{\text{V}}=G_{\Omega motS,I}(s)\cdot cte_1(\text{rad/s}\rightarrow\text{rpm})\cdot cte_2(1/8)$$
+        $$G_{\alpha disk,deg}(s)=\frac{\alpha_{disk}(s)}{U(s)}=\frac{\text{deg}}{\text{V}}=G_{\Omega disk,rpm}(s)\cdot cte_1(\text{rpm}\rightarrow\text{deg/s})\cdot\frac{1}{s}$$
+      </p>
+      <p>Con estos valores se pueden sintonizar en Matlab \(R_{pos}(s)\) y \(R_{vel}(s)\), y a continuación discretizar para obtener los correspondientes \(R(z)\). Los coeficientes de \(R(z)\) se pueden aplicar directamente en la ecuación en diferencias del regulador:</p>
+      <pre class="code-block">&gt;&gt; RZ = c2d(tf, 0.1, 'tustin');</pre>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-right">8</div>
+    </footer>
+  </section>
+
+</body>
+</html>
