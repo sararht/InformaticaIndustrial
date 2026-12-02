@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Cortos Reales de Examen (C) — Informática Industrial</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #002b49;
+      --accent: #0284c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --code-bg: #0f172a;
+      --code-fg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .exercise {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .exercise-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .prompt {
+      margin: 0 0 10px 0;
+      font-size: 0.98rem;
+    }
+
+    ul {
+      margin: 0 0 12px 0;
+      padding-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .fig-box {
+      margin: 12px 0;
+      text-align: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    pre {
+      margin: 0 0 10px 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    details {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    details pre {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ejercicios Cortos Reales de Examen (C)</h1>
+      <p>Informática Industrial y Comunicaciones — EPI Gijón (Convocatorias 2019–2023)</p>
+    </header>
+
+    <!-- EJERCICIO 1: Enero 2023 - Ej. 1 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">1. Interpolación lineal en tablas XY (Enero 2023 — Ej. 1)</h2>
+        <span class="tag">Tablas + Punteros</span>
+      </div>
+      <p class="prompt">
+        Escribir una función que, dadas dos tablas de <code>n</code> valores reales <code>x[]</code>, <code>y[]</code> (ambas con valores crecientes) que indican puntos en un gráfico XY, y un valor real <code>x_act</code>, devuelva el valor <code>y_act</code> que mejor aproxima la relación XY, esto es, el correspondiente a la interpolación lineal entre los valores más cercanos por debajo y por arriba.
+      </p>
+      <div class="fig-box">
+        <img src="../../assets/img/Pas/ej1.png" alt="Gráfico XY e interpolación lineal para FnEj1" />
+      </div>
+      <p class="prompt">
+        <strong>Algoritmo sugerido:</strong>
+      </p>
+      <ul>
+        <li>Buscar el 1<sup>er</sup> punto de la tabla <code>x</code> que es mayor que <code>x_act</code> y obtener su índice (<code>m</code>).</li>
+        <li>Realizar la interpolación lineal con <code>x_act</code> entre los valores <code>x[m-1]</code>, <code>x[m]</code>, <code>y[m-1]</code> y <code>y[m]</code> para obtener <code>y_act</code>:
+        </li>
+              <div class="fig-box">
+
+            <img src="../../assets/img/Pas/ej1_2.png" alt="Gráfico XY e interpolación lineal para FnEj1" />
+      </div>
+
+        
+        <li>La función debe devolver, además del valor real <code>y_act</code>, un entero que indique <code>ok / error</code> (por ejemplo <code>0</code> si es correcto, <code>-1</code> si hay error). Se produce error si: la tabla <code>x</code> no es estrictamente creciente, o bien <code>x_act &lt;= x[0]</code> o bien <code>x_act &gt;= x[n-1]</code>.</li>
+      </ul>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>int FnEj1(const float x[], const float y[], int n, float x_act, float *y_act) {
+    if (n &lt; 2 || x_act &lt;= x[0] || x_act &gt;= x[n - 1]) {
+        return -1;
+    }
+    for (int i = 1; i &lt; n; i++) {
+        if (x[i] &lt;= x[i - 1]) {
+            return -1; // No es estrictamente creciente
+        }
+    }
+
+    int m = 1;
+    while (m &lt; n &amp;&amp; x[m] &lt;= x_act) {
+        m++;
+    }
+
+    *y_act = y[m - 1] + (x_act - x[m - 1]) * (y[m] - y[m - 1]) / (x[m] - x[m - 1]);
+    return 0;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 2: Enero 2023 - Ej. 2 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">2. Zonas y pesos de bits desde cadena (Enero 2023 — Ej. 2)</h2>
+        <span class="tag">Cadenas + Bits</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que, dados dos valores reales <code>r1</code>, <code>r2</code>, una diferencia máxima <code>d_max</code> y una cadena <code>texto_bits</code> con el formato <code>"UNDER=x, CLOSE=y, OVER=z"</code> (en cualquier orden y con posibles espacios alrededor de <code>=</code> y <code>,</code>), devuelva un entero de 32 bits con los bits de peso <code>x, y, z</code> configurados según la zona de <code>r1</code> respecto a <code>r2</code>:
+      </p>
+      <ul>
+        <li><strong>Zona 1</strong> (<code>r1 &lt; r2 - d_max</code>): <code>Bx=1, By=0, Bz=0</code></li>
+        <li><strong>Zona 2</strong> (<code>r2 - d_max &lt;= r1 &lt; r2</code>): <code>Bx=1, By=1, Bz=0</code></li>
+        <li><strong>Zona 3</strong> (<code>r2 &lt;= r1 &lt;= r2 + d_max</code>): <code>Bx=0, By=1, Bz=0</code></li>
+        <li><strong>Zona 4</strong> (<code>r1 &gt; r2 + d_max</code>): <code>Bx=0, By=0, Bz=1</code></li>
+      </ul>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>static int ExtraerPeso(const char *txt, const char *clave) {
+    const char *p = strstr(txt, clave);
+    if (!p) return -1;
+    p += strlen(clave);
+    while (*p == ' ' || *p == '=') p++;
+    return atoi(p);
+}
+
+int FnEj2(float r1, float r2, float d_max, const char *texto_bits) {
+    int bx = ExtraerPeso(texto_bits, "UNDER");
+    int by = ExtraerPeso(texto_bits, "CLOSE");
+    int bz = ExtraerPeso(texto_bits, "OVER");
+    int res = 0;
+
+    if (r1 &lt; r2 - d_max) {
+        if (bx &gt;= 0) res |= (1 &lt;&lt; bx);
+    } else if (r1 &lt; r2) {
+        if (bx &gt;= 0) res |= (1 &lt;&lt; bx);
+        if (by &gt;= 0) res |= (1 &lt;&lt; by);
+    } else if (r1 &lt;= r2 + d_max) {
+        if (by &gt;= 0) res |= (1 &lt;&lt; by);
+    } else {
+        if (bz &gt;= 0) res |= (1 &lt;&lt; bz);
+    }
+    return res;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 3: Enero 2022 - Ej. 1 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">3. Desplazamiento de histórico y media ponderada (Enero 2022 — Ej. 1)</h2>
+        <span class="tag">Arrays</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que, dados los valores reales <code>dL</code> y <code>dR</code> medidos por dos sensores, una tabla <code>t</code> de <code>n</code> valores reales y un valor mínimo <code>min_val</code>:
+      </p>
+      <ul>
+        <li>Desplace 1 posición hacia abajo los valores de la tabla y añada al principio (<code>t[0]</code>) la diferencia <code>dL - dR</code>.</li>
+        <li>Si alguno de los valores (<code>dL</code> o <code>dR</code>) es inferior a <code>min_val</code>, devuelva <code>min_val * 1.0e6</code>.</li>
+        <li>Si no ocurre lo anterior, devuelva la media ponderada: <code>mp = &Sigma;(n - i) * t[i] / &Sigma;(n - i)</code>.</li>
+      </ul>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>float FnEj1_2022(float dL, float dR, float t[], int n, float min_val) {
+    for (int i = n - 1; i &gt; 0; i--) {
+        t[i] = t[i - 1];
+    }
+    t[0] = dL - dR;
+
+    if (dL &lt; min_val || dR &lt; min_val) {
+        return min_val * 1.0e6f;
+    }
+
+    float num = 0.0f, den = 0.0f;
+    for (int i = 0; i &lt; n; i++) {
+        float peso = (float)(n - i);
+        num += peso * t[i];
+        den += peso;
+    }
+    return num / den;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 4: Enero 2022 - Ej. 2 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">4. Bit de mayor peso con flanco de subida (Enero 2022 — Ej. 2)</h2>
+        <span class="tag">Bits</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que reciba una tabla de 2 enteros que reflejan el estado <code>actual</code> y <code>anterior</code> de 8 interruptores, y un entero <code>chequear</code> que indica los pesos a comprobar mediante bits a <code>1</code>. Debe devolver el peso del bit más alto (de <code>7</code> a <code>0</code>) de los pesos a chequear que ha cambiado de <code>0</code> a <code>1</code>, o <code>-1</code> si no ha cambiado ninguno.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>int FnEj2_2022(const int estado[2], int chequear) {
+    int actual = estado[0];
+    int anterior = estado[1];
+
+    for (int j = 7; j &gt;= 0; j--) {
+        int mask = (1 &lt;&lt; j);
+        if ((chequear &amp; mask) &amp;&amp; (actual &amp; mask) &amp;&amp; !(anterior &amp; mask)) {
+            return j;
+        }
+    }
+    return -1;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 5: Enero 2022 - Ej. 3 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">5. Búsqueda de clave <code>[TEXTO] = valor</code> en archivo (Enero 2022 — Ej. 3)</h2>
+        <span class="tag">Ficheros + Cadenas</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que, dados el nombre de un archivo y un texto a buscar, lea el archivo línea por línea y compruebe si comienza por <code>[texto]</code> seguido de <code>=</code> (se permiten espacios antes y después del <code>=</code>) y un valor real, retornando dicho valor real (o <code>0.0</code> si no lo encuentra o no hay <code>=</code>). El archivo debe quedar cerrado al terminar.
+      </p>
+      <pre><code>// Ejemplo datos.txt:
+// [POS] = 40.5
+// [VEL] = 75.2
+// FuncionEj3("datos.txt", "VEL") -&gt; 75.2</code></pre>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>float FuncionEj3(const char *nombre_fich, const char *clave) {
+    FILE *f = fopen(nombre_fich, "r");
+    if (!f) return 0.0f;
+
+    char linea[128];
+    int len = (int)strlen(clave);
+
+    while (fgets(linea, sizeof(linea), f) != NULL) {
+        if (linea[0] == '[' &amp;&amp; strncmp(linea + 1, clave, len) == 0 &amp;&amp; linea[len + 1] == ']') {
+            char *p = linea + len + 2;
+            while (*p == ' ') p++;
+            if (*p == '=') {
+                p++;
+                float val = (float)atof(p);
+                fclose(f);
+                return val;
+            }
+        }
+    }
+
+    fclose(f);
+    return 0.0f;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 6: Mayo/Junio 2022 - Ej. 1 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">6. Tendencia creciente en valor absoluto (Mayo/Junio 2022 — Ej. 1)</h2>
+        <span class="tag">Arrays</span>
+      </div>
+      <p class="prompt">
+        Realizar una función <code>TestCreciente()</code> que, dada una tabla de valores reales y su tamaño, devuelva el número de elementos que cumplen: <code>|tabla[i]| &gt; 0</code> y <code>|tabla[i]| &gt;= |tabla[i-1]|</code>. No se puede utilizar ninguna función de la librería de C para calcular el valor absoluto.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>int TestCreciente(const float tabla[], int n) {
+    int cont = 0;
+    for (int i = 1; i &lt; n; i++) {
+        float act = (tabla[i] &lt; 0.0f) ? -tabla[i] : tabla[i];
+        float ant = (tabla[i - 1] &lt; 0.0f) ? -tabla[i - 1] : tabla[i - 1];
+        if (act &gt; 0.0f &amp;&amp; act &gt;= ant) {
+            cont++;
+        }
+    }
+    return cont;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 7: Mayo/Junio 2022 - Ej. 2 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">7. Activación de bits del semáforo (Mayo/Junio 2022 — Ej. 2)</h2>
+        <span class="tag">Bits</span>
+      </div>
+      <p class="prompt">
+        Realizar una función <code>ActivarSemaforo()</code> que reciba 3 valores enteros (<code>LSclosed</code>, <code>LSopen</code>, <code>Atasco</code>) y devuelva un entero con los siguientes bits configurados (resto a <code>0</code>):
+      </p>
+      <ul>
+        <li><strong>Bit 5:</strong> a <code>1</code> si <code>LSclosed</code> O <code>Atasco</code> están activos, o a <code>0</code> en caso contrario.</li>
+        <li><strong>Bit 3:</strong> a <code>1</code> si <strong>sólo</strong> <code>LSopen</code> está activo, o a <code>0</code> en caso contrario.</li>
+        <li><strong>Bit 4:</strong> a <code>1</code> si Bit 5 Y Bit 3 están a <code>0</code>, o a <code>0</code> en caso contrario.</li>
+      </ul>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>int ActivarSemaforo(int LSclosed, int LSopen, int Atasco) {
+    int res = 0;
+    if (LSclosed || Atasco) {
+        res |= (1 &lt;&lt; 5);
+    }
+    if (LSopen &amp;&amp; !LSclosed &amp;&amp; !Atasco) {
+        res |= (1 &lt;&lt; 3);
+    }
+    if (!(res &amp; (1 &lt;&lt; 5)) &amp;&amp; !(res &amp; (1 &lt;&lt; 3))) {
+        res |= (1 &lt;&lt; 4);
+    }
+    return res;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 8: Mayo/Junio 2022 - Ej. 3 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">8. Extraer rango <code>[v_min, v_max]</code> de trama (Mayo/Junio 2022 — Ej. 3)</h2>
+        <span class="tag">Cadenas + Punteros</span>
+      </div>
+      <p class="prompt">
+        Realizar una función <code>ValorMinMax()</code> que reciba una cadena <code>cad1</code> con formato <code>Nombre (unidades) = [v_min, v_max]</code>, un nombre <code>cad2</code> y dos punteros a <code>float</code>. Devuelve <code>1</code> (<code>true</code>) si <code>cad1</code> empieza por <code>cad2</code>, contiene <code>=</code> y entre <code>[]</code> aparecen dos reales separados por coma (modificando <code>*v_min</code> y <code>*v_max</code>), o <code>0</code> (<code>false</code>) en caso contrario.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>int ValorMinMax(const char *cad1, const char *cad2, float *v_min, float *v_max) {
+    int len = (int)strlen(cad2);
+    if (strncmp(cad1, cad2, len) != 0) return 0;
+
+    const char *eq = strchr(cad1 + len, '=');
+    if (!eq) return 0;
+
+    const char *corch_ini = strchr(eq + 1, '[');
+    if (!corch_ini) return 0;
+
+    char *fin1 = NULL;
+    float min_val = (float)strtod(corch_ini + 1, &amp;fin1);
+    if (fin1 == corch_ini + 1) return 0;
+
+    while (*fin1 == ' ') fin1++;
+    if (*fin1 != ',') return 0;
+
+    char *fin2 = NULL;
+    float max_val = (float)strtod(fin1 + 1, &amp;fin2);
+    if (fin2 == fin1 + 1) return 0;
+
+    while (*fin2 == ' ') fin2++;
+    if (*fin2 != ']') return 0;
+
+    *v_min = min_val;
+    *v_max = max_val;
+    return 1;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 9: Enero 2020 - Ej. 1 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">9. Valor nominal por intervalo de medida (Enero 2020 — Ej. 1)</h2>
+        <span class="tag">Tablas</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que, dados un dato medido (real), el tamaño <code>n</code> y tres tablas del mismo tamaño de reales (<code>min</code>, <code>max</code> y <code>nominal</code>), devuelva el valor nominal para el cual se cumple que la medición está entre el mínimo y el máximo, o <code>0</code> si no encuentra ninguna.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>float FnEjercicio1_2020(float medida, int n, const float min[], const float max[], const float nominal[]) {
+    for (int i = 0; i &lt; n; i++) {
+        if (medida &gt;= min[i] &amp;&amp; medida &lt;= max[i]) {
+            return nominal[i];
+        }
+    }
+    return 0.0f;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 10: Enero 2020 - Ej. 2 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">10. Lectura de artículo por código en archivo (Enero 2020 — Ej. 2)</h2>
+        <span class="tag">Ficheros</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que, dados el nombre de un archivo de texto, un número entero y la dirección de una cadena <code>articulo</code>, busque en el archivo la línea que comienza por dicho entero (formato: <code>entero, real, texto</code>) y obtenga el valor real (retorno) y el texto que lo acompaña. Si no lo encuentra, devolverá <code>0</code> y cadena vacía.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>float FuncionEj2_2020(const char *nombre_fich, int id_buscado, char articulo[]) {
+    FILE *f = fopen(nombre_fich, "r");
+    int id;
+    float precio;
+
+    articulo[0] = '\0';
+    if (!f) return 0.0f;
+
+    while (fscanf(f, "%d, %f, %s", &amp;id, &amp;precio, articulo) == 3) {
+        if (id == id_buscado) {
+            fclose(f);
+            return precio;
+        }
+    }
+
+    articulo[0] = '\0';
+    fclose(f);
+    return 0.0f;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 11: Enero 2020 - Ej. 3 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">11. Activar o desactivar bit en tabla de bytes (Enero 2020 — Ej. 3)</h2>
+        <span class="tag">Bits + Bytes</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que, dados un índice entero, una tabla de bytes y un carácter <code>'A'</code> (activar) o <code>'D'</code> (desactivar), active o desactive en dicha tabla el bit correspondiente al índice (byte = <code>indice / 8</code>, peso = <code>indice % 8</code>) manteniendo el resto de bits sin alterar.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>void FuncionEj3_2020(int indice, unsigned char bytes[], char accion) {
+    int byte_idx = indice / 8;
+    int bit_peso = indice % 8;
+    unsigned char mask = (unsigned char)(1U &lt;&lt; bit_peso);
+
+    if (accion == 'A') {
+        bytes[byte_idx] |= mask;
+    } else if (accion == 'D') {
+        bytes[byte_idx] &amp;= (unsigned char)(~mask);
+    }
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 12: Mayo 2019 - Ej. 1 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">12. Parseo de estación a estructura dinámica (Mayo 2019 — Ej. 1)</h2>
+        <span class="tag">Struct + malloc</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que reciba una cadena con formato <code>[ESTACION=nombre] [CANAL_AD=num] [PESO_DI=peso]</code> y un entero <code>n</code>, y devuelva una <code>struct estacion</code> con los campos rellenos y <code>medidas_caudal</code> asignada dinámicamente de tamaño <code>n</code> e inicializada a cero.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>struct estacion {
+    char nombre[40];
+    int canal_ad;
+    int peso_di;
+    float *medidas_caudal;
+    int n_medidas;
+};
+
+struct estacion FnEjercicio1_2019(const char *cad, int n) {
+    struct estacion est = {"", 0, 0, NULL, n};
+
+    const char *p = strstr(cad, "[ESTACION=");
+    if (p) {
+        p += 10;
+        const char *fin = strchr(p, ']');
+        if (fin) {
+            int len = (int)(fin - p);
+            if (len &gt;= 40) len = 39;
+            strncpy(est.nombre, p, len);
+            est.nombre[len] = '\0';
+        }
+    }
+
+    p = strstr(cad, "[CANAL_AD=");
+    if (p) est.canal_ad = atoi(p + 10);
+
+    p = strstr(cad, "[PESO_DI=");
+    if (p) est.peso_di = atoi(p + 9);
+
+    est.medidas_caudal = (float *)malloc(n * sizeof(float));
+    if (est.medidas_caudal) {
+        for (int i = 0; i &lt; n; i++) est.medidas_caudal[i] = 0.0f;
+    }
+    return est;
+}</code></pre>
+      </details>
+    </article>
+
+    <!-- EJERCICIO 13: Mayo 2019 - Ej. 2 -->
+    <article class="exercise">
+      <div class="exercise-header">
+        <h2 class="exercise-title">13. Volumen acumulado desde caudal (Mayo 2019 — Ej. 2)</h2>
+        <span class="tag">Tablas + Control</span>
+      </div>
+      <p class="prompt">
+        Realizar una función que reciba una tabla de reales con datos temporales de caudal en <code>litros/min</code>, su tamaño <code>n</code> y el periodo de muestreo <code>Ts</code> (en segundos), y devuelva un valor negativo si algún elemento de la tabla es <code>&lt; 0</code>, o el volumen acumulado en litros en caso contrario.
+      </p>
+      <details>
+        <summary>Ver solución</summary>
+        <pre><code>float FnEjercicio2_2019(const float caudal[], int n, float Ts_seg) {
+    float litros = 0.0f;
+    for (int i = 0; i &lt; n; i++) {
+        if (caudal[i] &lt; 0.0f) {
+            return -1.0f;
+        }
+        litros += caudal[i] * (Ts_seg / 60.0f);
+    }
+    return litros;
+}</code></pre>
+      </details>
+    </article>
+  </div>
+</body>
+</html>

@@ -230,8 +230,7 @@
     <!-- ENUNCIADO -->
     <div class="problem-statement">
       <p>
-        En una línea de impulsión hidráulica se dispone de un sensor de presión, conectado a una entrada analógica de 10 bits 0/5V según el esquema de la figura.
-        Se desea supervisar la presión de trabajo para evitar disparos falsos por picos eléctricos de corta duración.
+        Realizar un programa en C para supervisar la presión en una línea de impulsión hidráulica con un sensor conectado a una entrada analógica de 10 bits 0/5V según el esquema de la figura, evitando disparos falsos por picos eléctricos de corta duración.
         Para ello se emplea un filtro de media móvil de \( N = 3 \) muestras ejecutado cada \( T_m = 100\text{ ms} \) en una rutina de interrupción (<code>TimerSensor</code>), mientras el operador puede ajustar por teclado desde <code>main</code> el umbral de sobrepresión.
       </p>
       <p>
@@ -253,7 +252,7 @@
 
         <!-- Etiqueta rango del transmisor -->
         <rect x="10" y="8" width="158" height="20" fill="#ffffff" stroke="#888888" stroke-width="0.9"/>
-        <text x="89" y="21" font-family="Arial, sans-serif" font-size="7.6" fill="#222222" text-anchor="middle">Sensor presión: 0–100 bar, 4–20 mA</text>
+        <text x="89" y="21" font-family="Arial, sans-serif" font-size="7.6" fill="#222222" text-anchor="middle">Sensor presión: 0–20 bar, 4–20 mA</text>
 
         <!-- Cuerpo del sensor de presión industrial -->
         <g transform="translate(22, 38)">
@@ -273,7 +272,7 @@
         <!-- Display de Presión -->
         <text x="58" y="88" font-family="Arial, sans-serif" font-size="8" fill="#000000" text-anchor="middle">Presión</text>
         <rect x="28" y="92" width="52" height="18" fill="#a9e2c4" stroke="#388e3c" stroke-width="1"/>
-        <text x="76" y="105" font-family="Courier New, monospace" font-size="10.5" font-weight="bold" fill="#003311" text-anchor="end">60.0</text>
+        <text x="76" y="105" font-family="Courier New, monospace" font-size="10.5" font-weight="bold" fill="#003311" text-anchor="end">7.71</text>
         <text x="84" y="105" font-family="Arial, sans-serif" font-size="8" fill="#000000">(bar)</text>
 
         <!-- Línea de corriente Ip hacia nodo y resistencia R -->
@@ -281,14 +280,14 @@
 
         <!-- Display Corriente Ip (mA) -->
         <rect x="122" y="47" width="48" height="17" fill="#a9e2c4" stroke="#388e3c" stroke-width="1"/>
-        <text x="166" y="59" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#003311" text-anchor="end">13.6</text>
+        <text x="166" y="59" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#003311" text-anchor="end">10.2</text>
         <text x="146" y="75" font-family="Arial, sans-serif" font-size="7.8" fill="#000000" text-anchor="middle">Ip (mA)</text>
 
-        <!-- Nodo de derivación y Resistencia R = 250 Ohm a masa -->
+        <!-- Nodo de derivación y Resistencia R = 220 Ohm a masa -->
         <circle cx="222" cy="57" r="4.5" fill="#8c8c8c"/>
         <line x1="222" y1="57" x2="222" y2="80" stroke="#8c8c8c" stroke-width="3"/>
         <rect x="215" y="80" width="14" height="34" fill="#8c8c8c" stroke="#595959" stroke-width="1"/>
-        <text x="236" y="102" font-family="Arial, sans-serif" font-size="8.2" fill="#000000" transform="rotate(-90 236 102)" text-anchor="middle">R=250Ω</text>
+        <text x="236" y="102" font-family="Arial, sans-serif" font-size="8.2" fill="#000000" transform="rotate(-90 236 102)" text-anchor="middle">R=220Ω</text>
         <line x1="222" y1="114" x2="222" y2="132" stroke="#8c8c8c" stroke-width="3"/>
         <!-- Símbolo de masa -->
         <line x1="210" y1="132" x2="234" y2="132" stroke="#8c8c8c" stroke-width="2.2"/>
@@ -298,7 +297,7 @@
         <!-- Display Tensión U_AD (V) -->
         <text x="222" y="21" font-family="Arial, sans-serif" font-size="7.8" fill="#000000" text-anchor="middle">Uad1</text>
         <rect x="196" y="25" width="48" height="17" fill="#a9e2c4" stroke="#388e3c" stroke-width="1"/>
-        <text x="240" y="37" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#003311" text-anchor="end">3.40</text>
+        <text x="240" y="37" font-family="Courier New, monospace" font-size="10" font-weight="bold" fill="#003311" text-anchor="end">2.24</text>
         <text x="248" y="37" font-family="Arial, sans-serif" font-size="8" fill="#000000">(V)</text>
 
         <!-- Bloque Computador vacío (solo marco y módulos E/S) -->
@@ -355,10 +354,12 @@
 
     <!-- CONDICIONES DE FUNCIONAMIENTO -->
     <div class="problem-statement">
+
       <p><strong>Las condiciones de funcionamiento son:</strong></p>
+
       <ul class="pa-list">
         <li>
-          Desde <code>main</code> se configura con <code>SetTimerInterrupt(0, TM_MS, TimerSensor);</code> una interrupción temporizada cada \( T_m = 100\text{ ms} \) asociada a <code>TimerSensor()</code>, mientras el programa principal pide periódicamente el umbral por teclado.
+          Desde <code>main</code> se configura con <code>SetTimerInterrupt(0, TM_MS, TimerSensor);</code> una interrupción temporizada cada \( T_m = 100\text{ ms} \) asociada a <code>TimerSensor()</code>, mientras el programa principal pide constantemente el umbral por teclado.
         </li>
         <li>
           En cada interrupción temporizada se realizará el filtrado de la presión mediante:
@@ -381,7 +382,7 @@
     </div>
 
     <!-- TABLA DE TRAZA PARA CLASE -->
-    <div class="section-subtitle">Traza de ejemplo (<code>umbral = 50.0 bar</code>, \( N = 3 \), partiendo de <code>muestras = {0.0, 0.0, 0.0}</code>):</div>
+    <div class="section-subtitle">Traza de ejemplo (<code>umbral = 10.0 bar</code>, \( N = 3 \), partiendo de <code>muestras = {0.0, 0.0, 0.0}</code>):</div>
     <table class="trace-table">
       <thead>
         <tr>
@@ -389,36 +390,36 @@
           <th style="width: 20%;">Presión leída (bar)</th>
           <th style="width: 25%;"><code>muestras</code></th>
           <th style="width: 17%;">Media (\( N=3 \))</th>
-          <th style="width: 25%;">Alarma (<code>media &gt; 50</code>)</th>
+          <th style="width: 25%;">Alarma (<code>media &gt; 10.0</code>)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>1 (100 ms)</td>
-          <td>\( 60.0 \)</td>
-          <td><code>{60.0, 0.0, 0.0}</code></td>
-          <td>\( 20.0 \)</td>
+          <td>\( 12.0 \)</td>
+          <td><code>{12.0, 0.0, 0.0}</code></td>
+          <td>\( 4.0 \)</td>
           <td><code>0</code> (Apagada)</td>
         </tr>
         <tr>
           <td>2 (200 ms)</td>
-          <td>\( 90.0 \)</td>
-          <td><code>{90.0, 60.0, 0.0}</code></td>
-          <td>\( 50.0 \)</td>
+          <td>\( 18.0 \)</td>
+          <td><code>{18.0, 12.0, 0.0}</code></td>
+          <td>\( 10.0 \)</td>
           <td><code>0</code> (Apagada)</td>
         </tr>
         <tr>
           <td>3 (300 ms)</td>
-          <td>\( 90.0 \)</td>
-          <td><code>{90.0, 90.0, 60.0}</code></td>
-          <td>\( 80.0 \)</td>
+          <td>\( 18.0 \)</td>
+          <td><code>{18.0, 18.0, 12.0}</code></td>
+          <td>\( 16.0 \)</td>
           <td><code>1</code> (Activa)</td>
         </tr>
         <tr>
           <td>4 (400 ms)</td>
-          <td>\( 30.0 \)</td>
-          <td><code>{30.0, 90.0, 90.0}</code></td>
-          <td>\( 70.0 \)</td>
+          <td>\( 6.0 \)</td>
+          <td><code>{6.0, 18.0, 18.0}</code></td>
+          <td>\( 14.0 \)</td>
           <td><code>1</code> (Activa)</td>
         </tr>
       </tbody>

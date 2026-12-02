@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Minitest de Repaso - Lenguaje C (DIN A4)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 16mm 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.45;
+      font-size: 10pt;
+      background: #e2e8f0;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    /* Hoja física DIN A4 */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      margin: 0 auto 24px auto;
+      padding: 16mm 20mm;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+      margin-bottom: 0;
+    }
+
+    /* Encabezado institucional */
+    header.doc-header {
+      border-bottom: 2.5px solid #003865;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-left .univ {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #003865;
+      margin: 0 0 2px 0;
+    }
+
+    .header-left h1 {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      letter-spacing: -0.3px;
+    }
+
+    .header-left .subtitle {
+      font-size: 9.5pt;
+      color: #0284c7;
+      font-weight: 600;
+      margin: 2px 0 0 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-prof {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    /* Lista vertical de preguntas (una detrás de otra) */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #003865;
+      border-radius: 6px;
+      padding: 12px 16px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 7px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: #003865;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 9pt;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 10pt;
+      color: #0f172a;
+    }
+
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #0284c7;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+      font-size: 9.2pt;
+      line-height: 1.4;
+      margin: 6px 0;
+      color: #0f172a;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #0369a1;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9.4pt;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .question-prompt {
+      margin: 7px 0 0 0;
+      font-size: 9.8pt;
+      color: #334155;
+    }
+
+    /* Estilos de la hoja de soluciones */
+    .solutions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .solution-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #10b981;
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-size: 9.6pt;
+      color: #1e293b;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .solution-card .sol-title {
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 3px;
+    }
+
+    /* Ajustes de impresión */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== BLOQUE ENUNCIADOS ==================== -->
+  <section class="a4-page">
+    <header class="doc-header">
+      <div class="header-left">
+        <p class="univ">Universidad de Oviedo · EPI Gijón</p>
+        <h1>Minitest de Repaso — Lenguaje C</h1>
+        <p class="subtitle">Informática Industrial y Comunicaciones</p>
+      </div>
+      <div class="header-right">
+        <span class="badge">Repaso Rápido</span>
+      </div>
+    </header>
+
+    <div class="questions-list">
+      <!-- Pregunta 1 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">1</span>
+          <span class="question-title">División entera</span>
+        </div>
+<pre><code>int seg = 90;
+float min = seg / 60;
+printf("%.1f\n", min);</code></pre>
+        <p class="question-prompt">¿Qué imprime y por qué?</p>
+      </div>
+
+      <!-- Pregunta 2 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">2</span>
+          <span class="question-title">Operador molde (<code>cast</code>)</span>
+        </div>
+<pre><code>int a = 3, b = 2;
+float res1 = (float)(a / b);
+float res2 = (float)a / b;
+printf("%.1f - %.1f\n", res1, res2);</code></pre>
+        <p class="question-prompt">¿Qué imprime y por qué dan distinto?</p>
+      </div>
+
+      <!-- Pregunta 3 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">3</span>
+          <span class="question-title">Punteros y arrays</span>
+        </div>
+<pre><code>int v[4] = {5, 10, 15, 20};
+int *p = v + 1;
+printf("%d - %d\n", *p, *(p + 2));</code></pre>
+        <p class="question-prompt">¿Qué muestra por pantalla?</p>
+      </div>
+
+      <!-- Pregunta 4 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">4</span>
+          <span class="question-title">Cadenas y terminador <code>'\0'</code></span>
+        </div>
+<pre><code>char s[] = "OK!";</code></pre>
+        <p class="question-prompt">¿Cuántos bytes ocupa <code>s</code> en memoria y qué vale <code>s[3]</code>?</p>
+      </div>
+
+      <!-- Pregunta 5 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">5</span>
+          <span class="question-title">Máscaras de bits (apagar bit)</span>
+        </div>
+<pre><code>int ent_dig = Simulator_ReadDI();</code></pre>
+        <p class="question-prompt">¿Qué expresión pone a <code>0</code> el bit 1 de <code>ent_dig</code> sin tocar el resto?</p>
+      </div>
+
+      <!-- Pregunta 6 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">6</span>
+          <span class="question-title">Operaciones a nivel de bit (<code>&amp;</code> y <code>|</code>)</span>
+        </div>
+        <p class="question-prompt">
+          Si en una variable <code>int a</code> tenemos codificado en sus últimos 4 bits el valor binario <code>0101</code> y en otra variable <code>int b</code> tenemos <code>0011</code>, ¿cuál será el resultado en binario (4 últimos bits) de evaluar <code>a &amp; b</code> y <code>a | b</code>?
+        </p>
+      </div>
+
+      <!-- Pregunta 7 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">7</span>
+          <span class="question-title">Macro sin paréntesis</span>
+        </div>
+<pre><code>#define CUADRADO(x) x * x
+int r = CUADRADO(2 + 1);</code></pre>
+        <p class="question-prompt">¿Qué valor toma <code>r</code> tras la expansión del preprocesador?</p>
+      </div>
+
+      <!-- Pregunta 8 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">8</span>
+          <span class="question-title">Paso por valor vs. puntero</span>
+        </div>
+<pre><code>void sumar_dos(int a, int *b) {
+    a = a + 2;
+    *b = *b + 2;
+}
+int main(void) {
+    int x = 10, y = 10;
+    sumar_dos(x, &amp;y);
+    printf("%d - %d\n", x, y);
+    return 0;
+}</code></pre>
+        <p class="question-prompt">¿Qué imprime?</p>
+      </div>
+
+      <!-- Pregunta 9 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">9</span>
+          <span class="question-title">Estructura y puntero (<code>-&gt;</code>)</span>
+        </div>
+<pre><code>struct Punto { int x; int y; };
+struct Punto p = {2, 5};
+struct Punto *ptr = &amp;p;
+ptr-&gt;x = ptr-&gt;x + 3;
+printf("%d, %d\n", p.x, ptr-&gt;y);</code></pre>
+        <p class="question-prompt">¿Qué muestra por pantalla?</p>
+      </div>
+
+      <!-- Pregunta 10 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">10</span>
+          <span class="question-title">Fallos típicos con fichero (<code>f</code>)</span>
+        </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen("log.txt", "r");
+
+    fprintf(f, "Lectura correcta\n");
+
+    fclose(f);
+    return 0;
+}</code></pre>
+        <p class="question-prompt">¿Qué dos fallos hay aquí en el uso de <code>f</code> (comprobación de apertura y operación realizada)?</p>
+      </div>
+
+      <!-- Pregunta 11 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-num">11</span>
+          <span class="question-title">Fallos típicos con memoria dinámica (<code>malloc</code> y <code>free</code>)</span>
+        </div>
+<pre><code>int n = 5;
+int *p = (int *)malloc(n);
+for (int i = 0; i &lt; n; i++) p[i] = i;
+free(p);</code></pre>
+        <p class="question-prompt">¿Qué fallos hay aquí en la reserva, en la comprobación y al liberar con <code>free(p)</code>?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOJA DE SOLUCIONES ==================== -->
+  <section class="a4-page">
+    <header class="doc-header">
+      <div class="header-left">
+        <p class="univ">Universidad de Oviedo · EPI Gijón</p>
+        <h1>Soluciones — Minitest de Lenguaje C</h1>
+        <p class="subtitle">Informática Industrial y Comunicaciones</p>
+      </div>
+      <div class="header-right">
+        <span class="badge badge-prof">Soluciones</span>
+      </div>
+    </header>
+
+    <div class="solutions-list">
+      <div class="solution-card">
+        <div class="sol-title">1. División entera &rarr; Imprime <code>1.0</code></div>
+        <code>90 / 60</code> es una división entre dos enteros cuyo cociente se trunca a <code>1</code> antes de convertirse a <code>float</code> (<code>1.0</code>). Para obtener <code>1.5</code> habría que escribir <code>seg / 60.0f</code> o hacer un <em>cast</em> <code>(float)seg / 60</code>.
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">2. Operador molde (<code>cast</code>) &rarr; Imprime <code>1.0 - 1.5</code></div>
+        En <code>res1</code>, <code>a / b</code> se evalúa primero como división entera (<code>3 / 2 = 1</code>) y luego el <code>cast</code> convierte <code>1</code> a <code>1.0</code>. En <code>res2</code>, <code>(float)a</code> convierte <code>a</code> a <code>3.0f</code> antes de dividir entre <code>b</code>, obteniendo <code>1.5</code>.
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">3. Punteros y arrays &rarr; Imprime <code>10 - 20</code></div>
+        <code>p = v + 1</code> apunta al segundo elemento (<code>v[1]</code>, que vale <code>10</code>), y <code>*(p + 2)</code> avanza dos posiciones hasta <code>v[3]</code> (que vale <code>20</code>).
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">4. Cadenas y terminador nulo &rarr; Ocupa <code>4</code> bytes y <code>s[3]</code> vale <code>'\0'</code></div>
+        Almacenar <code>"OK!"</code> requiere 4 bytes: <code>'O'</code>, <code>'K'</code>, <code>'!'</code> y el carácter terminador nulo <code>'\0'</code> (código ASCII <code>0</code>).
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">5. Máscaras de bits (apagar bit 1) &rarr; <code>ent_dig &amp; ~(1 &lt;&lt; 1)</code></div>
+        También es válida <code>ent_dig &amp; ~0x02</code>. Se construye una máscara con todos los bits a <code>1</code> excepto el bit 1 a <code>0</code> y se aplica una operación <code>&amp;</code> bit a bit.
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">6. Operaciones a nivel de bit &rarr; <code>a &amp; b = 0001</code> y <code>a | b = 0111</code></div>
+        <code>0101 &amp; 0011</code> deja a <code>1</code> solo los bits que valen <code>1</code> en ambos operandos (<code>0001</code>); <code>0101 | 0011</code> deja a <code>1</code> los bits que valen <code>1</code> en al menos uno de ellos (<code>0111</code>).
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">7. Macro sin paréntesis &rarr; Vale <code>5</code></div>
+        El preprocesador sustituye textualmente <code>x</code> por <code>2 + 1</code>, generando <code>2 + 1 * 2 + 1</code>. Por prioridad de operadores, <code>2 + 2 + 1 = 5</code>. La definición segura es <code>#define CUADRADO(x) ((x) * (x))</code>.
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">8. Paso por valor vs. puntero &rarr; Imprime <code>10 - 12</code></div>
+        <code>a</code> recibe una copia por valor de <code>x</code> (por lo que <code>x</code> sigue valiendo <code>10</code>), mientras que <code>b</code> recibe la dirección <code>&amp;y</code> y modifica directamente <code>y</code> a <code>12</code>.
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">9. Estructura y puntero (<code>-&gt;</code>) &rarr; Imprime <code>5, 5</code></div>
+        <code>ptr-&gt;x</code> accede al campo <code>x</code> de <code>p</code> y lo incrementa de <code>2</code> a <code>5</code>; <code>ptr-&gt;y</code> lee el campo <code>y</code> sin modificarlo (<code>5</code>).
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">10. Fallos típicos con fichero &rarr; Falta comprobar <code>f == NULL</code> y se intenta escribir en modo <code>"r"</code></div>
+        Falta comprobar <code>if (f == NULL)</code> tras <code>fopen</code> (si el archivo no existe o no hay permisos, <code>fopen</code> devuelve <code>NULL</code> y <code>fprintf</code>/<code>fclose</code> provocarían fallo en ejecución). Además, el fichero se abrió en solo lectura (<code>"r"</code>), por lo que no se puede escribir sobre él con <code>fprintf</code> (para escribir habría que abrir con <code>"w"</code> o <code>"a"</code>).
+      </div>
+
+      <div class="solution-card">
+        <div class="sol-title">11. Fallos típicos con memoria dinámica &rarr; Falta <code>sizeof(int)</code>, falta comprobar <code>NULL</code> y conviene poner <code>p = NULL</code> tras <code>free</code></div>
+        <code>malloc(n)</code> pide solo <code>n</code> bytes (5 bytes) en lugar de <code>n * sizeof(int)</code>, provocando desbordamiento del <em>heap</em> al escribir <code>n</code> enteros. Tampoco se comprueba <code>if (p != NULL)</code> antes de usar <code>p</code>. 
+    </div>
+  </section>
+
+</body>
+</html>
