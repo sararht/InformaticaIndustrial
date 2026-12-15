@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Examen final - Enero 2026/2027 · Informática Industrial y Comunicaciones</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 15mm 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: #000000;
+      line-height: 1.38;
+      font-size: 10.2pt;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 18px 0;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      margin: 0 auto 20px auto;
+      padding: 14mm 18mm 16mm 18mm;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+      margin-bottom: 0;
+    }
+
+    header.doc-header {
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .univ-line {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0;
+    }
+
+    .degree-line {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      margin: 2px 0 6px 0;
+    }
+
+    h1.exam-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 19pt;
+      font-weight: 800;
+      margin: 2px 0 0 0;
+      line-height: 1.15;
+    }
+
+    .student-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+    }
+
+    .student-grid td {
+      border: 1px solid #000000;
+      padding: 7px 10px;
+    }
+
+    h2.part-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 3px;
+      margin: 14px 0 10px 0;
+    }
+
+    .q-heading {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      font-weight: bold;
+      margin: 12px 0 4px 0;
+    }
+
+    .pts {
+      font-weight: normal;
+      font-size: 9pt;
+    }
+
+    p {
+      margin: 5px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 8px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 3px;
+      text-align: justify;
+    }
+
+    .formula-line {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 9px 0;
+      padding: 8px 12px;
+      background: #fafafa;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10.6pt;
+    }
+
+    .eq-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .eq-sep {
+      color: #9ca3af;
+      font-weight: normal;
+    }
+
+    .eq-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+    }
+
+    .eq-num {
+      border-bottom: 1px solid #000000;
+      padding: 0 5px 2px 5px;
+    }
+
+    .eq-den {
+      padding: 2px 5px 0 5px;
+    }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+
+    sup {
+      top: -0.45em;
+    }
+
+    sub {
+      bottom: -0.22em;
+    }
+
+    pre {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 8.5pt;
+      line-height: 1.32;
+      background: #f9fafb;
+      border: 1px solid #000000;
+      padding: 7px 9px;
+      margin: 6px 0 8px 0;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 9.2pt;
+    }
+
+    pre code {
+      font-size: 8.5pt;
+    }
+
+    .test-item {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cccccc;
+    }
+
+    .test-item:last-child {
+      border-bottom: none;
+    }
+
+    .test-q {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .opts {
+      list-style: none;
+      margin: 4px 0 0 0;
+      padding-left: 8px;
+    }
+
+    .opts li {
+      margin-bottom: 2px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <section class="a4-page">
+    <header class="doc-header">
+      <p class="univ-line">Universidad de Oviedo · EPI Gijón</p>
+      <p class="degree-line">Grado en Ing. Electrónica Industrial y Automática · Informática Industrial y Comunicaciones</p>
+      <h1 class="exam-title">Examen final - Enero 2026/2027</h1>
+    </header>
+
+    <table class="student-grid">
+      <tr>
+        <td colspan="2">APELLIDOS Y NOMBRE:</td>
+      </tr>
+      <tr>
+        <td style="width: 50%;">DNI:</td>
+        <td style="width: 50%;">UO:</td>
+      </tr>
+    </table>
+
+    <h2 class="part-title" style="margin-top: 6px;">Parte I — Funciones auxiliares (4,5 puntos)</h2>
+    <p>
+      En los ejercicios 1 a 3 determina los parámetros de entrada/salida y el valor de retorno de cada función. Estas funciones deberán reutilizarse en el <strong>Ejercicio 4</strong>.
+    </p>
+
+    <div class="q-heading">1) Desplazamiento e inicialización de tabla temporal (<code>DesplazaTabla</code>) <span class="pts">(1,25 puntos)</span></div>
+    <p>
+      Realizar una función <code>DesplazaTabla</code> para mantener un histórico de muestras reales de forma que la primera posición corresponda siempre al dato más reciente y las siguientes a muestras anteriores.
+    </p>
+    <p>
+      La función debe desplazar los elementos existentes una posición hacia la derecha para liberar la primera casilla e incorporar el nuevo dato en ella, evitando sobrescribir valores antes de moverlos.
+    </p>
+    <p>
+      Implementar también una función auxiliar <code>InicializaTabla</code> que asigne un mismo valor inicial a todas las posiciones de una tabla de números reales.
+    </p>
+
+    <div class="q-heading">2) Relación lineal entre dos puntos (<code>relLineal</code>) <span class="pts">(1,50 puntos)</span></div>
+    <p>
+      Realizar una función <code>relLineal</code> que, dado un valor real de entrada <i>x</i> y los extremos conocidos de un tramo lineal definidos por dos puntos (<i>x</i><sub>min</sub>, <i>y</i><sub>min</sub>) y (<i>x</i><sub>max</sub>, <i>y</i><sub>max</sub>), calcule y devuelva el valor real <i>y</i> correspondiente a la recta <em>y = m·x + n</em> que pasa por ambos extremos:
+    </p>
+    <div class="formula-line">
+      <span class="eq-item">
+        <i>m</i> =
+        <span class="eq-frac">
+          <span class="eq-num"><i>y</i><sub>max</sub> &minus; <i>y</i><sub>min</sub></span>
+          <span class="eq-den"><i>x</i><sub>max</sub> &minus; <i>x</i><sub>min</sub></span>
+        </span>
+      </span>
+      <span class="eq-sep">|</span>
+      <span class="eq-item">
+        <i>n</i> = <i>y</i><sub>min</sub> &minus; <i>m</i>·<i>x</i><sub>min</sub>
+      </span>
+      <span class="eq-sep">|</span>
+      <span class="eq-item">
+        <i>y</i> = <i>m</i>·<i>x</i> + <i>n</i>
+      </span>
+    </div>
+
+    <div class="q-heading">3) Estructura de configuración y lectura escalada del sensor (<code>LeerPresionBar</code>) <span class="pts">(1,75 puntos)</span></div>
+    <p>
+      Definir una estructura de datos <code>SensorPresion</code> que agrupe los parámetros de un sensor de presión: canal analógico (entero), tensión mínima y máxima en voltios (reales), presión mínima y máxima en bares (reales) y umbral de alarma en bares (real).
+    </p>
+    <p>
+      Implementar una función <code>LeerPresionBar</code> que reciba un puntero a dicha estructura, lea las cuentas del conversor A/D (10 bits, 0–1023 cuentas para 0–5 V) mediante <code>Simulator_ReadAD</code> y devuelva la presión en bares usando <code>relLineal</code> del <strong>Ejercicio 2</strong>.
+    </p>
+  </section>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <section class="a4-page">
+    <h2 class="part-title" style="margin-top: 0;">Parte II — Ejercicio principal (4,0 puntos)</h2>
+
+    <div class="q-heading">4) Supervisión periódica de presión con media móvil <span class="pts">(4,00 puntos)</span></div>
+    <p>
+      Se desea programar en C la supervisión periódica de la presión de una línea hidráulica mediante un bucle <code>while (1)</code> cada <i>T<sub>m</sub></i> = 100 ms (sin interrupciones), empleando un filtro de media móvil de <i>N</i> = 4 muestras:
+    </p>
+    <ul>
+      <li><strong>Sensor de presión (0–20 bar, 4–20 mA):</strong> conectado a una resistencia de carga de 250 &Omega; a masa (1,0 V a 5,0 V) en el <strong>canal A/D 1</strong> (10 bits, 0–5 V).</li>
+      <li><strong>Entrada digital (<code>DI</code>):</strong> el <strong>bit 0</strong> actúa como interruptor de marcha/paro (<code>1</code> = supervisión activa, <code>0</code> = parada).</li>
+      <li><strong>Salida digital (<code>DO</code>):</strong> el <strong>bit 2</strong> activa o desactiva la alarma de sobrepresión (<code>1</code> = activa, <code>0</code> = apagada), sin alterar el resto de bits del puerto.</li>
+    </ul>
+
+    <p><strong>Funcionamiento en <code>main</code>:</strong></p>
+    <ol>
+      <li>Declarar e inicializar una estructura <code>SensorPresion</code> (<strong>Ejercicio 3</strong>) para el canal 1 (1,0–5,0 V &rarr; 0,0–20,0 bar, umbral 12,0 bar) y poner a <code>0.0f</code> el histórico de 4 muestras con <code>InicializaTabla</code> (<strong>Ejercicio 1</strong>).</li>
+      <li>En cada ciclo del bucle <code>while (1)</code> (cada 100 ms):
+        <ul>
+          <li>Comprobar el <strong>bit 0</strong> de <code>Simulator_ReadDI()</code>. Si está a <code>0</code>, apagar el <strong>bit 2</strong> de salida y continuar.</li>
+          <li>Si está a <code>1</code>, leer la presión con <code>LeerPresionBar</code> (<strong>Ejercicio 3</strong>), desplazar el histórico con <code>DesplazaTabla</code> (<strong>Ejercicio 1</strong>) y calcular la media de las 4 muestras.</li>
+          <li>Activar el <strong>bit 2</strong> de salida si la media supera el umbral, o desactivarlo en caso contrario, sin modificar los demás bits, y escribir con <code>Simulator_WriteDO</code>.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="q-heading">Librería auxiliar E/S disponible (<code>"UserLibSimulator.h"</code>)</div>
+<pre><code>int  Simulator_ReadAD(int canal);        // Lee canal analógico (10 bits, 0..1023 -> 0..5V)
+int  Simulator_ReadDI(void);             // Lee el puerto de entradas digitales
+void Simulator_WriteDO(int valor);       // Escribe en el puerto de salidas digitales
+void Simulator_Delay(float ms);          // Detiene la ejecución los milisegundos indicados</code></pre>
+  </section>
+
+  <!-- ==================== PÁGINA 3 ==================== -->
+  <section class="a4-page">
+    <h2 class="part-title" style="margin-top: 0;">Parte III — Cuestiones rápidas (1,5 puntos)</h2>
+    <p>
+      Marca una única respuesta por cuestión (<strong>+0,30 ptos</strong> acertada, <strong>&minus;0,10 ptos</strong> fallada, <strong>0 ptos</strong> en blanco).
+    </p>
+
+    <div class="test-item">
+      <div class="test-q">a) ¿Qué imprime por pantalla el siguiente fragmento de código?</div>
+<pre><code>int v[4] = {10, 20, 30, 40};
+int *p = v + 1;
+p++;
+printf("%d - %d\n", *p, p[-1]);</code></pre>
+      <ul class="opts">
+        <li>&#9744; <code>20 - 10</code></li>
+        <li>&#9744; <code>30 - 20</code></li>
+        <li>&#9744; <code>30 - 40</code></li>
+        <li>&#9744; Error de compilación porque <code>p[-1]</code> usa un índice negativo</li>
+      </ul>
+    </div>
+
+    <div class="test-item">
+      <div class="test-q">b) ¿Qué expresión comprueba si el <strong>bit 0</strong> de una variable entera <code>di</code> está a <code>1</code>?</div>
+      <ul class="opts">
+        <li>&#9744; <code>di &amp; (1 &lt;&lt; 0)</code></li>
+        <li>&#9744; <code>di | ~(1 &lt;&lt; 0)</code></li>
+        <li>&#9744; <code>di ^ (1 &lt;&lt; 0)</code></li>
+        <li>&#9744; <code>~(di &amp; (1 &lt;&lt; 0))</code></li>
+      </ul>
+    </div>
+
+    <div class="test-item">
+      <div class="test-q">c) ¿Qué ocurre al ejecutar el siguiente código?</div>
+<pre><code>int seg = 150;
+float min1 = seg / 60;
+float min2 = (float)seg / 60;
+printf("%.1f / %.1f\n", min1, min2);</code></pre>
+      <ul class="opts">
+        <li>&#9744; Imprime <code>2.5 / 2.5</code></li>
+        <li>&#9744; Imprime <code>2.0 / 2.5</code></li>
+        <li>&#9744; Imprime <code>2.0 / 2.0</code></li>
+        <li>&#9744; Error en ejecución por pérdida de precisión al convertir <code>int</code> a <code>float</code></li>
+      </ul>
+    </div>
+
+    <div class="test-item">
+      <div class="test-q">d) ¿Qué expresión pone a <code>0</code> el <strong>bit 2</strong> de una variable <code>valor_DO</code> sin alterar el resto de bits?</div>
+      <ul class="opts">
+        <li>&#9744; <code>valor_DO = valor_DO &amp; (1 &lt;&lt; 2);</code></li>
+        <li>&#9744; <code>valor_DO = valor_DO | ~(1 &lt;&lt; 2);</code></li>
+        <li>&#9744; <code>valor_DO = valor_DO &amp; ~(1 &lt;&lt; 2);</code></li>
+        <li>&#9744; <code>valor_DO = valor_DO ^ (1 &lt;&lt; 2);</code></li>
+      </ul>
+    </div>
+
+    <div class="test-item">
+      <div class="test-q">e) Si <code>SensorPresion *ps</code> es un puntero a una estructura con un campo <code>float umbral_bar</code>, ¿cómo se accede a dicho campo?</div>
+      <ul class="opts">
+        <li>&#9744; <code>ps.umbral_bar</code></li>
+        <li>&#9744; <code>ps-&gt;umbral_bar</code></li>
+        <li>&#9744; <code>*ps-&gt;umbral_bar</code></li>
+        <li>&#9744; <code>&amp;ps.umbral_bar</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 4: SOLUCIONES ==================== -->
+  <section class="a4-page">
+    <header class="doc-header">
+      <p class="univ-line">Universidad de Oviedo · EPI Gijón</p>
+      <p class="degree-line">Grado en Ing. Electrónica Industrial y Automática · Informática Industrial y Comunicaciones</p>
+      <h1 class="exam-title">Examen final - Enero 2026/2027 · Soluciones</h1>
+    </header>
+
+    <div class="q-heading">Ejercicio 1 — <code>DesplazaTabla</code> e <code>InicializaTabla</code></div>
+<pre><code>void DesplazaTabla(float *t, int n, float nuevo) {
+    if (t == NULL || n &lt;= 0) return;
+    for (int i = n - 1; i &gt; 0; i--) {
+        t[i] = t[i - 1];
+    }
+    t[0] = nuevo;
+}
+
+void InicializaTabla(float *t, int n, float val_ini) {
+    if (t == NULL || n &lt;= 0) return;
+    for (int i = 0; i &lt; n; i++) {
+        t[i] = val_ini;
+    }
+}</code></pre>
+
+    <div class="q-heading">Ejercicio 2 — <code>relLineal</code></div>
+<pre><code>float relLineal(float x, float xmin, float xmax, float ymin, float ymax) {
+    float m = (ymax - ymin) / (xmax - xmin);
+    float n = ymin - m * xmin;
+    float y = m * x + n;
+    return y;
+}</code></pre>
+
+    <div class="q-heading">Ejercicio 3 — Estructura <code>SensorPresion</code> y <code>LeerPresionBar</code></div>
+<pre><code>typedef struct {
+    int canal;
+    float vmin;
+    float vmax;
+    float pmin;
+    float pmax;
+    float umbral_bar;
+} SensorPresion;
+
+float LeerPresionBar(const SensorPresion *s) {
+    int cuentas = Simulator_ReadAD(s-&gt;canal);
+    float voltios = relLineal((float)cuentas, 0.0f, 1023.0f, 0.0f, 5.0f);
+    return relLineal(voltios, s-&gt;vmin, s-&gt;vmax, s-&gt;pmin, s-&gt;pmax);
+}</code></pre>
+
+    <div class="q-heading">Ejercicio 4 — Programa principal periódico (100 ms)</div>
+<pre><code>#include &lt;stdio.h&gt;
+#include "UserLibSimulator.h"
+
+#define N_MUESTRAS   4
+#define TM_MS        100.0f
+#define MASK_MARCHA  (1 &lt;&lt; 0) // Entrada DI bit 0
+#define MASK_ALARMA  (1 &lt;&lt; 2) // Salida DO bit 2
+
+int main(void) {
+    SensorPresion sensor = {1, 1.0f, 5.0f, 0.0f, 20.0f, 12.0f};
+    float muestras[N_MUESTRAS];
+    int valor_DO = 0;
+
+    InicializaTabla(muestras, N_MUESTRAS, 0.0f);
+    Simulator_WriteDO(valor_DO);
+
+    while (1) {
+        int di = Simulator_ReadDI();
+
+        if (!(di &amp; MASK_MARCHA)) {
+            valor_DO &amp;= ~MASK_ALARMA;
+        } else {
+            float p_act = LeerPresionBar(&amp;sensor);
+            DesplazaTabla(muestras, N_MUESTRAS, p_act);
+
+            float suma = 0.0f;
+            for (int i = 0; i &lt; N_MUESTRAS; i++) {
+                suma += muestras[i];
+            }
+            float media = suma / (float)N_MUESTRAS;
+
+            if (media &gt; sensor.umbral_bar) {
+                valor_DO |= MASK_ALARMA;
+            } else {
+                valor_DO &amp;= ~MASK_ALARMA;
+            }
+        }
+
+        Simulator_WriteDO(valor_DO);
+        Simulator_Delay(TM_MS);
+    }
+
+    return 0;
+}</code></pre>
+
+    <div class="q-heading">Parte III — Respuestas de las cuestiones rápidas</div>
+    <ul>
+      <li><strong>a) <code>30 - 20</code>:</strong> <code>p</code> apunta a <code>v[1]</code> (20), con <code>p++</code> pasa a <code>v[2]</code> (30) y <code>p[-1]</code> vale <code>v[1]</code> (20).</li>
+      <li><strong>b) <code>di &amp; (1 &lt;&lt; 0)</code>:</strong> comprueba si el bit 0 está activo (devuelve distinto de 0 si vale 1).</li>
+      <li><strong>c) Imprime <code>2.0 / 2.5</code>:</strong> <code>seg / 60</code> es división entera (<code>2</code>) y <code>(float)seg / 60</code> es división real (<code>2.5</code>).</li>
+      <li><strong>d) <code>valor_DO = valor_DO &amp; ~(1 &lt;&lt; 2);</code></strong> pone a <code>0</code> el bit 2 sin alterar el resto de bits.</li>
+      <li><strong>e) <code>ps-&gt;umbral_bar</code>:</strong> accede al campo de la estructura mediante puntero.</li>
+    </ul>
+  </section>
+
+</body>
+</html>

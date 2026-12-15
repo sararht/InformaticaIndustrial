@@ -11,7 +11,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 1.5cm 1.8cm;
+      margin: 1.4cm 1.6cm;
     }
 
     * {
@@ -21,8 +21,8 @@
     body {
       font-family: 'Times New Roman', Times, serif;
       color: #000000;
-      line-height: 1.32;
-      font-size: 10.5pt;
+      line-height: 1.3;
+      font-size: 10.2pt;
       background: #e5e7eb;
       margin: 0;
       padding: 16px 0;
@@ -34,7 +34,7 @@
       min-height: 297mm;
       background: #ffffff;
       margin: 0 auto 18px auto;
-      padding: 14mm 18mm 18mm 18mm;
+      padding: 13mm 17mm 15mm 17mm;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
       position: relative;
       display: flex;
@@ -57,8 +57,8 @@
     /* Encabezado institucional Universidad de Oviedo */
     header.doc-header {
       width: 100%;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
       border-bottom: 1px solid #000000;
     }
 
@@ -98,7 +98,7 @@
       font-weight: bold;
       text-align: center;
       text-transform: uppercase;
-      margin: 10px 0 12px 0;
+      margin: 8px 0 10px 0;
       letter-spacing: 0.4px;
     }
 
@@ -106,7 +106,7 @@
       font-family: Arial, Helvetica, sans-serif;
       font-size: 11pt;
       font-weight: bold;
-      margin: 12px 0 6px 0;
+      margin: 10px 0 5px 0;
       color: #000000;
     }
 
@@ -114,17 +114,17 @@
       font-family: Arial, Helvetica, sans-serif;
       font-size: 10pt;
       font-weight: bold;
-      margin: 10px 0 4px 0;
+      margin: 9px 0 4px 0;
       color: #000000;
     }
 
     p {
-      margin: 5px 0;
+      margin: 9px 0;
       text-align: justify;
     }
 
     ul.clean-list {
-      margin: 4px 0 8px 0;
+      margin: 4px 0 7px 0;
       padding-left: 20px;
     }
 
@@ -135,13 +135,15 @@
 
     /* Imagen del esquema del simulador a ancho completo */
     .sim-figure {
-      margin: 8px 0 10px 0;
+      margin: 7px 0 9px 0;
       width: 100%;
     }
 
     .sim-figure img {
       width: 100%;
       max-width: 100%;
+      max-height: 78mm;
+      object-fit: contain;
       height: auto;
       display: block;
     }
@@ -150,7 +152,7 @@
     table.spec-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 6px 0 10px 0;
+      margin: 6px 0 9px 0;
       font-size: 9pt;
     }
 
@@ -222,8 +224,8 @@
     /* Pie de página de cada hoja A4 */
     footer.page-footer {
       flex-shrink: 0;
-      margin-top: 10px;
-      padding-top: 5px;
+      margin-top: 8px;
+      padding-top: 4px;
       border-top: 1px solid #000000;
       display: flex;
       justify-content: space-between;
@@ -257,6 +259,12 @@
         box-shadow: none;
       }
     }
+
+    .spacer-line {
+  height: 1em; /* Ajusta al alto de una línea de texto */
+}
+
+
   </style>
 </head>
 <body>
@@ -279,8 +287,7 @@
 
       <h2 class="section-title">1. Introducción</h2>
       <p>Realizar un programa para el control de posición y velocidad de un motor DC.</p>
-      <p>El programa será realizado en modo consola, utilizando Qt Creator bajo Sistema Operativo Windows.</p>
-      <p>Se utilizará como sistema a controlar el simulador de sistema mecatrónico Feedback actualizado (descargar y utilizar según información en apartado 5-Descargas).</p>
+      <p>El programa será realizado en modo consola, utilizando Qt Creator bajo Sistema Operativo Windows.Se utilizará como sistema a controlar el simulador de sistema mecatrónico Feedback actualizado (descargar y utilizar según información en apartado 5-Descargas).</p>
 
       <h2 class="section-title">2. Especificaciones</h2>
       <p>El trabajo consistirá en desarrollar el software necesario para controlar en lazo cerrado la posición o la velocidad de un motor de corriente continua, según el esquema indicado en la figura.</p>
@@ -290,14 +297,14 @@
       </div>
 
       <p>El motor es accionado mediante una señal PWM 0-5V que activa un amplificador de -12 a 12 V. Un relé conectado al bit 0 de la salida digital DO permite que la tensión amplificada alcance la entrada del motor.</p>
-      <p>Se dispone de sensores analógicos para la velocidad y posición de la rueda movida por el motor a través de una correa (relación de transmisión 1:8).</p>
-      <p>Un freno manual simula la variación de las condiciones de carga del motor.</p>
+      <p>Se dispone de sensores analógicos para la velocidad y posición de la rueda movida por el motor a través de una correa (relación de transmisión 1:8). Un freno manual simula la variación de las condiciones de carga del motor.</p>
+      
       <p>El funcionamiento deseado es el siguiente:</p>
       <p>&#9744; Mediante los interruptores de entrada digital, conectados al puerto DI, el usuario podrá establecer en cualquier momento las siguientes condiciones de funcionamiento:</p>
     </div>
 
     <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-left">INGENIERÍA DE SISTEMAS Y AUTOMÁTICA</div>
       <div class="footer-right">1</div>
     </footer>
   </section>
@@ -356,7 +363,7 @@
           </tr>
           <tr>
             <td><strong>0</strong></td>
-            <td>Reservado modo limpia-parabrisas (ampliación opcional 4).</td>
+            <td>Reservado modo limpia-parabrisas (ampliación opcional).</td>
           </tr>
         </tbody>
       </table>
@@ -416,20 +423,10 @@
           </tr>
         </tbody>
       </table>
-
-      <p>&#9744; Mediante teclado, el usuario podrá introducir en cualquier momento los siguientes comandos, que deben producir el efecto indicado:</p>
-      <ul class="cmd-list">
-        <li><span class="cmd-tag">POS=valor_en_grados</span> &rarr; cambia a modo control posición; la posición consigna es la indicada en el comando.</li>
-        <li><span class="cmd-tag">POS=POT</span> &rarr; cambia a modo control posición; la posición consigna es fijada por potenciómetro.</li>
-        <li><span class="cmd-tag">VEL=valor_en_rpm</span> &rarr; cambia a modo control velocidad; la velocidad consigna es la indicada en el comando.</li>
-        <li><span class="cmd-tag">VEL=POT</span> &rarr; cambia a modo control velocidad; la velocidad consigna es fijada por potenciómetro (\(-180^\circ = -40\text{ rpm}\), \(180^\circ = +40\text{ rpm}\)).</li>
-        <li><span class="cmd-tag">TENSION=valor_en_V</span> &rarr; establece la tensión a aplicar al motor en modo Cadena Abierta: OPEN LOOP (\(DI_4\) activo).</li>
-        <li><span class="cmd-tag">RELAY=ON/OFF</span> &rarr; activa (ON) / desactiva (OFF) el bit \(DO_0\) que actúa sobre la bobina del relé que corta el paso de tensión al motor.</li>
-      </ul>
     </div>
 
     <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-left">INGENIERÍA DE SISTEMAS Y AUTOMÁTICA</div>
       <div class="footer-right">2</div>
     </footer>
   </section>
@@ -448,15 +445,27 @@
         </table>
       </header>
 
+      <p>&#9744; Al empezar el programa (tras inicializar el simulador y arrancar el temporizador de control, antes del bucle de lectura por teclado), se deberá leer línea por línea el fichero <b><code>init.txt</code></b> y ejecutar los comandos indicados en él (ver PL 11).</p>
+
+      <p>&#9744; Mediante teclado, el usuario podrá introducir en cualquier momento los siguientes comandos, que deben producir el efecto indicado:</p>
       <ul class="cmd-list">
+        <li><span class="cmd-tag">POS=valor_en_grados</span> &rarr; cambia a modo control posición; la posición consigna es la indicada en el comando.</li>
+        <li><span class="cmd-tag">POS=POT</span> &rarr; cambia a modo control posición; la posición consigna es fijada por potenciómetro.</li>
+        <li><span class="cmd-tag">VEL=valor_en_rpm</span> &rarr; cambia a modo control velocidad; la velocidad consigna es la indicada en el comando.</li>
+        <li><span class="cmd-tag">VEL=POT</span> &rarr; cambia a modo control velocidad; la velocidad consigna es fijada por potenciómetro (\(-180^\circ = -40\text{ rpm}\), \(180^\circ = +40\text{ rpm}\)).</li>
+        <li><span class="cmd-tag">TENSION=valor_en_V</span> &rarr; establece la tensión a aplicar al motor en modo Cadena Abierta: OPEN LOOP (\(DI_4\) activo).</li>
+        <li><span class="cmd-tag">RELAY=ON/OFF</span> &rarr; activa (ON) / desactiva (OFF) el bit \(DO_0\) que actúa sobre la bobina del relé que corta el paso de tensión al motor.</li>
         <li><span class="cmd-tag">RZ=[b<sub>0</sub>,b<sub>1</sub>,...,b<sub>m</sub>]/[a<sub>0</sub>,a<sub>1</sub>,...,a<sub>n</sub>]</span> &rarr; cambia el regulador del lazo de control para el modo activo (posición/velocidad). Los polinomios del regulador podrán tener cualquier longitud. Los valores de cada polinomio podrán estar separados indistintamente por comas y/o por espacios. Se aplicarán los reguladores por defecto del anexo si no se ha introducido este comando.</li>
         <li><span class="cmd-tag">SLEEP=valor_en_ms</span> &rarr; detener la lectura y ejecución de comandos durante el tiempo indicado (activar bit \(DO_1\) durante el tiempo de espera).</li>
-        <li><span class="cmd-tag">FILE=init.txt</span> &rarr; Leer línea por línea el archivo indicado, ejecutando los comandos indicados en las líneas correspondientes. Un ejemplo de archivo de prueba se encuentra en el apartado 5.</li>
       </ul>
 
       <p>Los nombres de comando se introducirán siempre en mayúscula.</p>
       <p>El programa debe admitir que el usuario introduzca uno o varios espacios entre las palabras.</p>
-      <p>El programa guardará en un archivo de texto "comandos.log" los comandos introducidos junto a su fecha y hora, ej: <code>08/12/2017 - 13:12:05 &gt;&gt; POS = 45</code></p>
+      
+      <div class="spacer-line"></div>
+      <p>El programa guardará en un archivo de texto <b>"comandos.log"</b> los comandos introducidos (tanto los leídos de <b><code>init.txt</code></b> al inicio como los introducidos por teclado) junto a su fecha y hora, ej: <code>08/12/2017 - 13:12:05 &gt;&gt; POS = 45</code></p>
+
+      <div class="spacer-line"></div>
 
       <p>Periódicamente, por interrupción del temporizador (\(T_m = 100\text{ ms}\)), se ejecutará un paso de un lazo de control, que deberá calcular la tensión \(um_k\) a aplicar al motor (unidades: V de entrada al motor) en ese instante según el algoritmo siguiente:</p>
 
@@ -471,83 +480,23 @@
             <li>&#9744; Obtención de la referencia (de comando de usuario o de potenciómetro en el simulador, según último tipo de referencia introducido por comando).</li>
             <li>&#9744; Lectura de la posición actual del motor en grados y de la velocidad en rpm.</li>
             <li>&#9744; Corrección de la posición del motor si procede, en función de \(DI_1\) (sólo modo de control de posición - POS)</li>
+            <li>&#9744; Cálculo del error actual (según modo POS/VEL); corrección del error si procede en función de \(DI_2\) (sólo modo de control de posición - POS).</li>
+            <li>&#9744; Cálculo de acción \(um_k\) (en voltios) a través del algoritmo adecuado al tipo de control según estado de DIs y última activación de \(DI_5\).</li>
           </ul>
         </li>
+        <li>&#9744; Cálculo y generación de señal PWM para cambiar la entrada del motor a partir del valor um calculada.</li>
+        <li>&#9744; Escritura básica en display LCD de los datos principales del lazo (consigna y posición/velocidad actual).</li>
+        <li>&#9744; Activación de los indicadores luminosos correspondientes.</li>
       </ul>
     </div>
 
     <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
+      <div class="footer-left">INGENIERÍA DE SISTEMAS Y AUTOMÁTICA</div>
       <div class="footer-right">3</div>
     </footer>
   </section>
 
   <!-- ==================== PÁGINA 4 ==================== -->
-  <section class="a4-page">
-    <div class="page-content">
-      <header class="doc-header">
-        <table class="header-table">
-          <tr>
-            <td style="width: 100%;">
-              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
-              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
-            </td>
-          </tr>
-        </table>
-      </header>
-
-      <ul class="clean-list">
-        <li>&#9744; Cálculo del error actual (según modo POS/VEL); corrección del error si procede en función de \(DI_2\) (sólo modo de control de posición - POS).</li>
-        <li>&#9744; Cálculo de acción \(um_k\) (en voltios) a través del algoritmo adecuado al tipo de control según estado de DIs y última activación de \(DI_5\).</li>
-        <li>&#9744; Cálculo y generación de señal PWM para cambiar la entrada del motor a partir del valor um calculada.</li>
-        <li>&#9744; Escritura en display LCD de la información relevante según el modo de control: valores de consigna y posición/velocidad actual, tipo control (RZ/TN/P/...).</li>
-        <li>&#9744; Activación de los indicadores luminosos correspondientes.</li>
-      </ul>
-
-      <p>Es posible utilizar la función siguiente para ajustar el tamaño de la ventana de comandos, de forma que resulten más cómodas las pruebas:</p>
-
-      <pre class="code-block">void SetConsoleSize(int rows_total, int cols_total, int rows_seen, int cols_seen)
-{
-    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-    COORD const bufferSize = {cols_total, rows_total};
-    SMALL_RECT const windowRect = {0, 0, cols_seen - 1, rows_seen - 1};
-    SMALL_RECT const minimal_window = {0, 0, 1, 1};
-    SetConsoleWindowInfo(hConsole, TRUE, &amp;minimal_window);
-    SetConsoleScreenBufferSize(hConsole, bufferSize);
-    SetConsoleWindowInfo(hConsole, TRUE, &amp;windowRect);
-}
-
-main()
-{
-    SetConsoleSize(60, 120, 24, 40);
-}</pre>
-
-      <p>&#9744; Las funciones siguientes permiten que la E/S de consola se realice en la misma pantalla del simulador, resultado más cómodo para las pruebas. La ayuda de ambas se encuentra en la ayuda general del simulador:</p>
-
-      <table class="spec-table">
-        <tbody>
-          <tr>
-            <td style="width: 34%; font-family: 'Courier New', monospace; font-weight: bold;">Simulator_Console_GetString()</td>
-            <td style="width: 66%;">Espera cadena introducida en la línea inferior de la consola de la página web del simulador</td>
-          </tr>
-          <tr>
-            <td style="font-family: 'Courier New', monospace; font-weight: bold;">Simulator_Console_Printf() &rarr;</td>
-            <td>Escribe el texto (con formato similar a printf) en la consola de la página web del simulador</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>Si se utiliza esta opción, indicarlo mediante un texto en la propia consola al inicio del programa:</p>
-      <pre class="code-block">Simulator_Console_Printf("Introduzca comandos en esta consola\n");</pre>
-    </div>
-
-    <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
-      <div class="footer-right">4</div>
-    </footer>
-  </section>
-
-  <!-- ==================== PÁGINA 5 ==================== -->
   <section class="a4-page">
     <div class="page-content">
       <header class="doc-header">
@@ -609,7 +558,7 @@ main()
         </tbody>
       </table>
 
-      <p>Las siguientes adiciones sumarán calificación hasta 12/10</p>
+      <p>Las siguientes adiciones sumarán calificación hasta 12/10:</p>
 
       <table class="spec-table">
         <thead>
@@ -619,139 +568,67 @@ main()
           </tr>
         </thead>
         <tbody>
-        <tr>
-            <td style="width: 82%;">
-              Si el switch de peso 3 está activo, no utilizar los sensores analógicos de velocidad y posición. En este caso, la posición se obtendrá a través de la cuenta de encóder. El encóder es de 64 pulsos por vuelta. Hay que tener en cuenta que está situado en el eje del motor (relación de transmisión 1:8 respecto al eje de salida) y que al ser en cuadratura genera 4 cuentas por pulso.<br>
-              La velocidad se obtendrá por derivación de la señal de posición. ¡¡¡ Atención a las unidades !!! (\(\text{deg/ms} \neq \text{rpm}\))
+          <tr>
+            <td>
+              <strong>Ampliación de presentación clara y estructurada en el display LCD:</strong><br>
+              Mostrar de forma clara, ordenada y sin caracteres residuales en el LCD el estado actual del sistema (parado / marcha / sleep / limpiaparabrisas), el modo de control activo (posición o velocidad, lazo abierto/cerrado y tipo de regulador: <code>RZ</code>, <code>TN</code>, <code>P</code>/<code>PI</code>) y los valores numéricos de consigna y medida actual (posición en grados y/o velocidad en rpm).
             </td>
-            <td style="width: 18%;"><strong>+2 pts</strong></td>
+            <td><strong>+1 pto</strong></td>
           </tr>
-        <tr>
+          <tr>
+            <td>
+              <strong>Ampliación de ejecución de comandos desde archivo mediante comando (<code>FILE=nombre_archivo</code>):</strong><br>
+              Además de la lectura inicial obligatoria de <code>init.txt</code> al arrancar el programa, incorporar el soporte para el comando <code>FILE=nombre_archivo</code> (ej. <code>FILE=init.txt</code> o <code>FILE=pruebas.txt</code>, admitiendo espacios opcionales antes y después del <code>=</code>).<br>
+              Al recibir este comando, el programa deberá abrir el fichero indicado en modo lectura, leerlo línea a línea y ejecutar cada comando válido utilizando el mismo procesador de comandos de consola, registrándolos en <code>comandos.log</code> con su marca temporal y cerrando el archivo al finalizar (si no puede abrirse, deberá mostrarse un aviso sin interrumpir el bucle principal).
+            </td>
+            <td><strong>+1 pts</strong></td>
+          </tr>
+          <tr>
             <td>
               Si se produce la activación del pulsador \(DI_0\) durante más de 3 segundos, comenzar un movimiento alternativo de \(-70^\circ\) a \(+70^\circ\) (estilo limpiaparabrisas). Se termina este modo cuando se activa el pulsador \(DI_0\) dos veces seguidas en el periodo de 3 segundos.
             </td>
-            <td><strong>+2 pts</strong></td>
+            <td><strong>+2 pto</strong></td>
           </tr>
-
-        </tbody>
-      </table>
-    </div>
-
-  </section>
-
-  <!-- ==================== PÁGINA 6 ==================== -->
-  <section class="a4-page">
-    <div class="page-content">
-      <header class="doc-header">
-        <table class="header-table">
-          <tr>
-            <td style="width: 100%;">
-              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
-              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
-            </td>
-          </tr>
-        </table>
-      </header>
-
-
-
-      <table class="spec-table">
-                <thead>
-          <tr>
-            <th style="width: 82%;">Contenido adicional</th>
-            <th style="width: 18%;"></th>
-          </tr>
-        </thead>
-        <tbody>
-          
-
           <tr>
             <td>
-              <strong>Ampliación de comunicaciones por sockets TCP:</strong><br>
-              Implementar cliente TCP mediante sockets y soporte para los comandos de red:<br>
-              &bull; <code>CONNECT=direc. ip / puerto</code> &rarr; Conecta un socket cliente TCP con el servidor de la dirección y puerto indicados. Usar para pruebas:<br>
-              &nbsp;&nbsp;Dirección IP: <strong>156.35.152.87</strong><br>
-              &nbsp;&nbsp;Puerto: <strong>52323</strong><br>
-              &bull; <code>USER=UOxxxxxx</code> &rarr; Identifica al cliente TCP para que el servidor le envíe comandos cada 5seg, y realice un "log" de la actividad. Utilizar usuario UO de cada alumno para que quede registrada su actividad. Una vez identificado, el servidor enviará periódicamente comandos que deben ser ejecutados.<br>
-              &bull; <code>SEND=STOP | RESTART</code> &rarr; Envía comando al servidor TCP para que deje de enviar datos, o que vuelva a enviarlos.<br>
-              &bull; <code>DISCONNECT</code> &rarr; Desconecta el cliente TCP.
+              Si el switch de peso 3 está activo, no utilizar los sensores analógicos de velocidad y posición. En este caso, la posición se obtendrá a través de la cuenta de encóder. El encóder es de 64 pulsos por vuelta. Hay que tener en cuenta que está situado en el eje del motor (relación de transmisión 1:8 respecto al eje de salida) y que al ser en cuadratura genera 4 cuentas por pulso.<br>
+              La velocidad se obtendrá por derivación de la señal de posición. ¡¡¡ Atención a las unidades !!! (\(\text{deg/ms} \neq \text{rpm}\))
             </td>
             <td><strong>+2 pts</strong></td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS Y AUTOMÁTICA</div>
+      <div class="footer-right">4</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 5 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
 
       <h3 class="subsection-title">4.1. Control de copia</h3>
-      <p>El trabajo es individual, y por tanto el contenido entregado debe ser original de cada alumno, reflejando su desarrollo a lo largo de las prácticas de la asignatura.</p>
-      <p>Existen métodos para determinar con un alto grado de certeza si el trabajo es original o ha sido copiado/modificado a partir del trabajo de un compañero.</p>
-      <p>En caso de duda se podrá convocar al alumno a una sesión en la que deberá ejecutar su programa en modo depuración y comprobar junto al profesor su funcionamiento.</p>
-      <p>El trabajo será rechazado (y por tanto la convocatoria suspensa) en caso de detectarse la copia de cualquier parte del mismo.</p>
-      <p>El examen evaluará lo realizado en el trabajo, por lo que la copia redundará también en baja calificación en el examen.</p>
+      <p>El trabajo es individual, por lo que el contenido entregado debe ser original de cada alumno. Si se detecta copia o alto uso de IA, se podrá convocar al alumno a una sesión para comprobar su autoría y funcionamiento del programa.</p>
 
-      <div class="warning-banner">
-        NO MERECE LA PENA ARRIESGARSE. REALICE EL TRABAJO DE FORMA INDIVIDUAL. SI TIENE DUDAS, CONSULTE PRESENCIALMENTE O POR E-MAIL A SU (S) PROFESOR(ES).
-      </div>
-    </div>
-
-     <h2 class="section-title">5. Descargas</h2>
-
-      <ul class="clean-list">
-        <li>Archivo <code>init.txt</code> para pruebas. El programa debe ser capaz de ejecutar los contenidos de este archivo.</li>
-        <li>Programa <code>Example.bat</code> &rarr; contiene un ejemplo de funcionamiento con todas las ampliaciones.</li>
-      </ul>
-
-      <h2 class="section-title">6. Entrega</h2>
+      <h2 class="section-title">5. Entrega</h2>
       <p>Comprimir únicamente los archivos de código fuente y encabezados (.c y .h) en un archivo (.zip ó .rar) con el nombre y apellidos del alumno.</p>
-      <p>Enviar el archivo comprimido por e-mail a la dirección: <code>jalvarez@isa.uniovi.es</code>, indicando en el campo "Asunto" el texto "Trabajo IIyC24-25 Alumno Apellidos, Nombre".</p>
-      <p>Si se ha(n) realizado alguna(s) ampliación (es), debe indicarse en el cuerpo del e-mail para que sea(n) evaluada(s).</p>
-      <p>Fechas límite de entrega:<br>
-      <code>http://isa.uniovi.es/~ialvarez/Curso/infindycom/trabajos.shtml</code><br>
-      Las indicadas en la página de la asignatura:</p>
-    </div>
+      <p>Subir el archivo comprimido a la tarea correspondiente habilitada en el Campus Virtual.</p>
+      <p>Si se ha realizado alguna ampliación, debe indicarse en el comentario de la entrega o en un archivo "leame.txt" para que sea evaluada.</p>
 
-    <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
-      <div class="footer-right">6</div>
-    </footer>
-  </section>
-
-  <!-- ==================== PÁGINA 7 ==================== -->
-  <section class="a4-page">
-    <div class="page-content">
-      <header class="doc-header">
-        <table class="header-table">
-          <tr>
-            <td style="width: 100%;">
-              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
-              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
-            </td>
-          </tr>
-        </table>
-      </header>
-
-     
-
-    <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
-      <div class="footer-right">7</div>
-    </footer>
-  </section>
-
-  <!-- ==================== PÁGINA 8 ==================== -->
-  <section class="a4-page">
-    <div class="page-content">
-      <header class="doc-header">
-        <table class="header-table">
-          <tr>
-            <td style="width: 100%;">
-              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
-              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
-            </td>
-          </tr>
-        </table>
-      </header>
-
-      <h2 class="section-title">Anexo: reguladores</h2>
+      <h2 class="section-title">6. Anexo: reguladores</h2>
       <p>Los siguientes reguladores serán aplicados por defecto, si no se introduce ningún otro a través del comando RZ.</p>
 
       <h3 class="subsection-title">REGULADOR POR DEFECTO EN MODO POSICION:</h3>
@@ -805,9 +682,54 @@ main()
           <tr><td>\(a_3\)</td><td>\(0.08\)</td><td>—</td><td>—</td></tr>
         </tbody>
       </table>
+    </div>
 
-      <h3 class="subsection-title">OTROS REGULADORES:</h3>
-      <p>Si se desean calcular / aplicar otros reguladores, la función de transferencia del sistema motor es, en unidades del Sistema Internacional (S.I.):</p>
+    <footer class="page-footer">
+      <div class="footer-left">INGENIERÍA DE SISTEMAS Y AUTOMÁTICA</div>
+      <div class="footer-right">5</div>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 6 ==================== -->
+  <section class="a4-page">
+    <div class="page-content">
+      <header class="doc-header">
+        <table class="header-table">
+          <tr>
+            <td style="width: 100%;">
+              <div class="univ-title">UNIVERSIDAD DE OVIEDO</div>
+              <div class="dept-title">Departamento de Ingeniería Eléctrica, Electrónica, de Computadores y Sistemas</div>
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <h3 class="subsection-title">OTROS REGULADORES (DATOS DE PRUEBA, \(Tm = 100\text{ ms}\)):</h3>
+      <p>Para realizar pruebas rápidas del comando <code>RZ</code> sin necesidad de calcular previamente un nuevo regulador, se proporcionan los siguientes reguladores discretos de ejemplo:</p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">Modo / Tipo</th>
+            <th style="width: 38%;">\(R(z)\)</th>
+            <th style="width: 40%;">Comando de prueba</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Posición</strong><br>(respuesta suave)</td>
+            <td>\(R(z)=\dfrac{0.08 - 0.04\,z^{-1}}{1 - 0.50\,z^{-1}}\)</td>
+            <td><code>RZ=[0.08, -0.04]/[1, -0.50]</code></td>
+          </tr>
+          <tr>
+            <td><strong>Velocidad</strong><br>(PI discreto)</td>
+            <td>\(R(z)=\dfrac{0.04 - 0.02\,z^{-1}}{1 - 1.00\,z^{-1}}\)</td>
+            <td><code>RZ=[0.04, -0.02]/[1, -1.00]</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Si se desean diseñar o ajustar reguladores adicionales en MATLAB (con \(T_m = 0.1\text{ s}\) y relación de transmisión 1:8 entre motor y salida), los parámetros físicos del motor en unidades del S.I. son:</p>
       <p style="text-align: center;">
         $$G_{\Omega motS,I.}(s)=\frac{\Omega_{mot}(s)}{U(s)}=\frac{\text{rad/s}}{\text{V}}=\frac{K_{t}}{(Js+B)(Ls+R)+K_{e}\cdot K_{t}}$$
       </p>
@@ -835,10 +757,7 @@ main()
     </div>
 
     <footer class="page-footer">
-      <div class="footer-left">INGENIERÍA DE SISTEMAS<br>Y AUTOMÁTICA</div>
-      <div class="footer-right">8</div>
+      <div class="footer-left">INGENIERÍA DE SISTEMAS Y AUTOMÁTICA</div>
+      <div class="footer-right">6</div>
     </footer>
   </section>
-
-</body>
-</html>
