@@ -271,6 +271,30 @@
       margin-bottom: 3px;
     }
 
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3px 0 8px 0;
+      font-size: 8.1pt;
+    }
+
+    .ref-table th, .ref-table td {
+      border: 1px solid #000000;
+      padding: 2.5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      background: #f3f4f6;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+    }
+
+    .ref-table td code {
+      font-size: 7.7pt;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -307,7 +331,7 @@
       </tr>
     </table>
 
-    <h2 class="part-title" style="margin-top: 4px;">Parte I — Funciones auxiliares (4,0 puntos)</h2>
+    <h2 class="part-title" style="margin-top: 4px;">Parte I — Funciones auxiliares (3,5 puntos)</h2>
     <p>
       En los ejercicios 1 a 5 determina los parámetros de entrada/salida y el valor de retorno de cada función. Varias de estas funciones deberán reutilizarse en el <strong>Ejercicio 6</strong>.
     </p>
@@ -417,21 +441,21 @@
       </tbody>
     </table>
 
-    <div class="q-heading">5) Decodificación de trama serie de un autómata (<code>ParsearUmbral</code>) <span class="pts">(1,00 punto)</span></div>
+    <div class="q-heading">5) Decodificación genérica de trama por prefijo (<code>ParsearPrefijo</code>) <span class="pts">(1,00 punto)</span></div>
     <p>
-      Un autómata envía comandos de control por puerto serie mediante cadenas de texto con el formato <code>"UMB:50.0"</code> (donde el número representa el umbral de temperatura en °C). Implementa una función en C que reciba la cadena de texto recibida y proporcione dos datos como resultado: un código de estado (retorno de la función) y el valor numérico del umbral extraído (en °C):
+      Implementa una función en C que reciba la cadena de texto recibida, la cadena de prefijo a buscar (por ejemplo <code>"UMB:"</code> en una trama tipo <code>"UMB:50.0"</code>, aunque debe funcionar para cualquier prefijo indicado) y la dirección donde guardar el valor numérico extraído:
     </p>
     <ul>
-      <li>Si la cadena comienza exactamente por el prefijo <code>"UMB:"</code>, la función extraerá el valor numérico que aparece a continuación, lo almacenará en el parámetro de salida y devolverá <code>0</code>.</li>
-      <li>Si el prefijo no coincide con <code>"UMB:"</code>, devolverá <code>-1</code> sin modificar el umbral.</li>
+      <li>Si la cadena comienza exactamente por el prefijo indicado, la función extraerá el valor real que aparece inmediatamente después de dicho prefijo, lo almacenará en el parámetro de salida y devolverá <code>0</code>.</li>
+      <li>Si el prefijo no coincide (o algún puntero es nulo), devolverá <code>-1</code> sin modificar el valor de salida.</li>
     </ul>
   </section>
 
   <!-- ==================== PÁGINA 2 ==================== -->
   <section class="a4-page">
-    <h2 class="part-title" style="margin-top: 0;">Parte II — Ejercicio principal (4,5 puntos)</h2>
+    <h2 class="part-title" style="margin-top: 0;">Parte II — Ejercicio principal (5 puntos)</h2>
 
-    <div class="q-heading">6) Supervisión periódica de temperatura por interrupción y consigna por trama <span class="pts">(4,50 puntos)</span></div>
+    <div class="q-heading">6) Supervisión periódica de temperatura por interrupción y consigna por trama <span class="pts">(5,0 puntos)</span></div>
     <p>
       Programar en C la supervisión periódica cada <i>T<sub>m</sub></i> = 100 ms mediante una rutina de interrupción temporizada (<code>TimerSensor</code>) con un filtro de media móvil de <i>N</i> = 4 muestras según el esquema siguiente, mientras <code>main</code> lee comandos por consola sin detener el lazo:
     </p>
@@ -569,13 +593,13 @@
       <li><strong>Señal analógica (canal AD1, 10 bits, 0–5 V, 0–1023 cuentas):</strong> termopar Tipo T amplificado &times;500 a <i>U<sub>ad1</sub></i> (0–5 V) según cadena del esquema.</li>
       <li><strong>Entrada digital (<code>DI</code>):</strong> el <strong>bit 4</strong> habilita la supervisión (<code>1</code> = activa, <code>0</code> = parada).</li>
       <li><strong>Salida digital (<code>DO</code>):</strong> el <strong>bit 2</strong> activa o desactiva la alarma (<code>1</code> = activa, <code>0</code> = apagada) sin alterar el resto de bits.</li>
-      <li><strong>Consigna por trama serie:</strong> desde <code>main</code> se leen líneas (<code>"UMB:..."</code>); si <code>ParsearUmbral</code> (<strong>Ejercicio 5</strong>) devuelve <code>0</code>, actualiza el umbral compartido con la interrupción.</li>
+      <li><strong>Consigna por trama serie:</strong> desde <code>main</code> se leen líneas; si al llamar a <code>ParsearPrefijo</code> (<strong>Ejercicio 5</strong>) con el prefijo <code>"UMB:"</code> devuelve <code>0</code>, actualiza el umbral compartido con la interrupción.</li>
     </ul>
 
     <p><strong>Requisitos de programación:</strong></p>
     <ul>
       <li>Inicializa a <code>0.0f</code> el histórico de 4 muestras y fija un umbral inicial de <code>50.0f</code> °C.</li>
-      <li>Programa desde <code>main</code> la interrupción periódica cada <i>T<sub>m</sub></i> = 100 ms asociada a <code>TimerSensor</code> y lee en bucle tramas por teclado para actualizar el umbral sin bloquear la interrupción.</li>
+      <li>Programa desde <code>main</code> la interrupción periódica cada <i>T<sub>m</sub></i> = 100 ms asociada a <code>TimerSensor</code> y lee en bucle tramas por teclado buscando el prefijo <code>"UMB:"</code> con <code>ParsearPrefijo</code> para actualizar el umbral sin bloquear la interrupción.</li>
       <li>Implementa una función <code>LeerTemperaturaGrados</code> que lea el canal AD1 con <code>Simulator_ReadAD</code>, convierta las cuentas a tensión <i>U<sub>ad1</sub></i> usando <code>relLineal</code> (<strong>Ejercicio 3</strong>) y devuelva la temperatura <i>T<sub>h</sub></i> en °C según la cadena del esquema.</li>
       <li>En <code>TimerSensor</code> (sin funciones bloqueantes): si el bit 4 de <code>Simulator_ReadDI()</code> es <code>0</code>, apaga el bit 2 de salida; si es <code>1</code>, obtén la temperatura actual con <code>LeerTemperaturaGrados</code>, llama a <code>DesplazaTabla</code> (<strong>Ejercicio 1</strong>) para desplazar el histórico y <strong>guarda el valor actual en la posición <code>[0]</code></strong> de la tabla.</li>
       <li>Calcula la media con <code>MediaMovil</code> (<strong>Ejercicio 2</strong>), activa o desactiva el bit 2 de salida según <code>media &gt; umbral</code> sin alterar los demás bits y escribe el puerto con <code>Simulator_WriteDO</code>.</li>
@@ -604,11 +628,6 @@ int r = CUADRADO(2 + 1);</code></pre>
 
     <div class="short-q-item">
       <div class="short-q-label">b) <span class="pts">(0,25 puntos)</span></div>
-      <p>¿Cuáles son los 3 hilos mínimos para comunicar dos equipos por RS-232 y cómo se conectan entre sí?</p>
-    </div>
-
-    <div class="short-q-item">
-      <div class="short-q-label">c) <span class="pts">(0,25 puntos)</span></div>
 <pre><code>#include &lt;stdio.h&gt;
 int main(void) {
     FILE *f = fopen("log.txt", "r");
@@ -620,7 +639,7 @@ int main(void) {
     </div>
 
     <div class="short-q-item">
-      <div class="short-q-label">d) <span class="pts">(0,25 puntos)</span></div>
+      <div class="short-q-label">c) <span class="pts">(0,25 puntos)</span></div>
 <pre><code>int x = 5, y = 2;
 float r1 = (float)(x / y);
 float r2 = (float)x / y;
@@ -629,7 +648,7 @@ printf("%.1f - %.1f\n", r1, r2);</code></pre>
     </div>
 
     <div class="short-q-item">
-      <div class="short-q-label">e) <span class="pts">(0,25 puntos)</span></div>
+      <div class="short-q-label">d) <span class="pts">(0,25 puntos)</span></div>
 <pre><code>int v[4] = {4, 8, 12, 16};
 int *p = v + 2;
 printf("%d %d\n", *p, *(p - 1));</code></pre>
@@ -637,16 +656,190 @@ printf("%d %d\n", *p, *(p - 1));</code></pre>
     </div>
 
     <div class="short-q-item">
-      <div class="short-q-label">f) <span class="pts">(0,25 puntos)</span></div>
+      <div class="short-q-label">e) <span class="pts">(0,25 puntos)</span></div>
 <pre><code>int n = 5;
 int *p = (int *)malloc(n);
 for (int i = 0; i &lt; n; i++) p[i] = i;
 free(p);</code></pre>
       <p>¿Qué fallos detectas en este trozo de código y por qué?</p>
     </div>
+
+    <div class="short-q-item">
+      <div class="short-q-label">f) <span class="pts">(0,25 puntos)</span></div>
+      <p>¿Cuál es la diferencia principal entre comunicación en serie y en paralelo?</p>
+    </div>
   </section>
 
-  <!-- ==================== PÁGINA 4: SOLUCIONES ==================== -->
+  <!-- ==================== PÁGINA 4: FORMULARIO C ESTÁNDAR ==================== -->
+  <section class="a4-page">
+    <header class="doc-header">
+      <p class="univ-line">Universidad de Oviedo · EPI Gijón</p>
+      <p class="degree-line">Grado en Ing. Electrónica Industrial y Automática · Informática Industrial y Comunicaciones</p>
+      <h1 class="exam-title">Formulario de referencia · Librerías estándar de C</h1>
+    </header>
+
+    <div class="q-heading">1. Entrada / salida y formateo (<code>&lt;stdio.h&gt;</code>)</div>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th style="width: 46%;">Prototipo</th>
+          <th style="width: 54%;">Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>int printf(const char *fmt, ...);</code></td>
+          <td>Escribe salida formateada en <code>stdout</code>.</td>
+        </tr>
+        <tr>
+          <td><code>int scanf(const char *fmt, ...);</code></td>
+          <td>Lee entrada formateada desde <code>stdin</code>.</td>
+        </tr>
+        <tr>
+          <td><code>int sprintf(char *str, const char *fmt, ...);</code></td>
+          <td>Escribe cadena formateada en <code>str</code>.</td>
+        </tr>
+        <tr>
+          <td><code>int sscanf(const char *str, const char *fmt, ...);</code></td>
+          <td>Lee y parsea datos desde la cadena <code>str</code>.</td>
+        </tr>
+        <tr>
+          <td><code>char *fgets(char *s, int n, FILE *stream);</code></td>
+          <td>Lee hasta <code>n - 1</code> caracteres o salto de línea (<code>\n</code>).</td>
+        </tr>
+        <tr>
+          <td><code>int fputs(const char *s, FILE *stream);</code></td>
+          <td>Escribe la cadena <code>s</code> en el flujo indicado.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="q-heading">2. Manejo de ficheros (<code>&lt;stdio.h&gt;</code>)</div>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th style="width: 46%;">Prototipo</th>
+          <th style="width: 54%;">Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>FILE *fopen(const char *path, const char *mode);</code></td>
+          <td>Abre fichero (<code>"r"</code>, <code>"w"</code>, <code>"a"</code>, <code>"rb"</code>, <code>"wb"</code>...); devuelve <code>NULL</code> si falla.</td>
+        </tr>
+        <tr>
+          <td><code>int fclose(FILE *stream);</code></td>
+          <td>Cierra el flujo de fichero y descarga buffers.</td>
+        </tr>
+        <tr>
+          <td><code>int fprintf(FILE *stream, const char *fmt, ...);</code></td>
+          <td>Escribe texto formateado en el fichero.</td>
+        </tr>
+        <tr>
+          <td><code>int fscanf(FILE *stream, const char *fmt, ...);</code></td>
+          <td>Lee datos formateados desde el fichero.</td>
+        </tr>
+        <tr>
+          <td><code>size_t fread(void *ptr, size_t size, size_t nmemb, FILE *fp);</code></td>
+          <td>Lee bloques binarios; devuelve nº de elementos leídos.</td>
+        </tr>
+        <tr>
+          <td><code>size_t fwrite(const void *ptr, size_t size, size_t nmemb, FILE *fp);</code></td>
+          <td>Escribe bloques binarios; devuelve nº de elementos escritos.</td>
+        </tr>
+        <tr>
+          <td><code>int feof(FILE *stream);</code></td>
+          <td>Devuelve valor no nulo si se alcanzó fin de fichero (EOF).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="q-heading">3. Cadenas (<code>&lt;string.h&gt;</code>)</div>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th style="width: 46%;">Prototipo</th>
+          <th style="width: 54%;">Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>size_t strlen(const char *s);</code></td>
+          <td>Devuelve longitud de <code>s</code> sin contar el terminador <code>'\0'</code>.</td>
+        </tr>
+        <tr>
+          <td><code>char *strcpy(char *dst, const char *src);</code></td>
+          <td>Copia <code>src</code> (incluyendo <code>'\0'</code>) en <code>dst</code>.</td>
+        </tr>
+        <tr>
+          <td><code>char *strncpy(char *dst, const char *src, size_t n);</code></td>
+          <td>Copia como máximo <code>n</code> caracteres desde <code>src</code> a <code>dst</code>.</td>
+        </tr>
+        <tr>
+          <td><code>char *strcat(char *dst, const char *src);</code></td>
+          <td>Concatena <code>src</code> al final de <code>dst</code>.</td>
+        </tr>
+        <tr>
+          <td><code>char *strncat(char *dst, const char *src, size_t n);</code></td>
+          <td>Concatena hasta <code>n</code> caracteres de <code>src</code> al final de <code>dst</code>.</td>
+        </tr>
+        <tr>
+          <td><code>int strcmp(const char *s1, const char *s2);</code></td>
+          <td>Compara cadenas; devuelve <code>0</code> si son idénticas.</td>
+        </tr>
+        <tr>
+          <td><code>int strncmp(const char *s1, const char *s2, size_t n);</code></td>
+          <td>Compara hasta <code>n</code> caracteres; devuelve <code>0</code> si coinciden.</td>
+        </tr>
+        <tr>
+          <td><code>char *strchr(const char *s, int c);</code></td>
+          <td>Busca primera aparición del carácter <code>c</code> (o <code>NULL</code>).</td>
+        </tr>
+        <tr>
+          <td><code>char *strstr(const char *haystack, const char *needle);</code></td>
+          <td>Busca subcadena <code>needle</code> dentro de <code>haystack</code> (o <code>NULL</code>).</td>
+        </tr>
+        <tr>
+          <td><code>size_t strcspn(const char *s, const char *reject);</code></td>
+          <td>Longitud del tramo inicial sin caracteres de <code>reject</code> (útil para <code>"\r\n"</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="q-heading">4. Conversiones y memoria dinámica (<code>&lt;stdlib.h&gt;</code>)</div>
+    <table class="ref-table" style="margin-bottom: 0;">
+      <thead>
+        <tr>
+          <th style="width: 46%;">Prototipo</th>
+          <th style="width: 54%;">Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>int atoi(const char *nptr);</code></td>
+          <td>Convierte cadena inicial numérica a <code>int</code>.</td>
+        </tr>
+        <tr>
+          <td><code>double atof(const char *nptr);</code></td>
+          <td>Convierte cadena inicial numérica a <code>double</code>.</td>
+        </tr>
+        <tr>
+          <td><code>double strtod(const char *nptr, char **endptr);</code></td>
+          <td>Convierte a <code>double</code> y guarda en <code>*endptr</code> el resto de la cadena.</td>
+        </tr>
+        <tr>
+          <td><code>void *malloc(size_t size);</code></td>
+          <td>Reserva <code>size</code> bytes sin inicializar; devuelve <code>NULL</code> si falla.</td>
+        </tr>
+        <tr>
+          <td><code>void free(void *ptr);</code></td>
+          <td>Libera memoria reservada dinámicamente (si <code>ptr != NULL</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== PÁGINA 5: SOLUCIONES ==================== -->
   <section class="a4-page">
     <header class="doc-header">
       <p class="univ-line">Universidad de Oviedo · EPI Gijón</p>
@@ -692,18 +885,19 @@ free(p);</code></pre>
     return -1;
 }</code></pre>
 
-    <div class="q-heading">Ejercicio 5 — <code>ParsearUmbral</code></div>
+    <div class="q-heading">Ejercicio 5 — <code>ParsearPrefijo</code></div>
 <pre><code>#include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
-int ParsearUmbral(const char *trama, float *umb_c) {
-    if (trama == NULL || umb_c == NULL) {
+int ParsearPrefijo(const char *trama, const char *prefijo, float *valor) {
+    if (trama == NULL || prefijo == NULL || valor == NULL) {
         return -1;
     }
-    if (strncmp(trama, "UMB:", 4) != 0) {
+    size_t len_pref = strlen(prefijo);
+    if (strncmp(trama, prefijo, len_pref) != 0) {
         return -1;
     }
-    *umb_c = (float)atof(trama + 4);
+    *valor = (float)atof(trama + len_pref);
     return 0;
 }</code></pre>
 
@@ -764,7 +958,7 @@ int main(void) {
         if (fgets(trama, sizeof(trama), stdin) != NULL) {
             trama[strcspn(trama, "\r\n")] = '\0';
             float nuevo_umb = 0.0f;
-            if (ParsearUmbral(trama, &amp;nuevo_umb) == 0) {
+            if (ParsearPrefijo(trama, "UMB:", &amp;nuevo_umb) == 0) {
                 _umbral_C = nuevo_umb;
             }
         }
@@ -776,11 +970,11 @@ int main(void) {
     <div class="q-heading">Parte III — Respuestas de las cuestiones cortas</div>
     <ul>
       <li><strong>a) <code>5</code>:</strong> el preprocesador sustituye textualmente <code>x</code> por <code>2 + 1</code>, quedando <code>2 + 1 * 2 + 1 = 2 + 2 + 1 = 5</code> por prioridad de operadores.</li>
-      <li><strong>b) <code>TD</code>, <code>RD</code> y <code>GND</code> cruzados:</strong> hacen falta transmisión (<code>TD</code>), recepción (<code>RD</code>) y masa común (<code>GND</code>); se conectan cruzados (<code>TD</code> de un equipo a <code>RD</code> del otro y viceversa) compartiendo <code>GND</code>.</li>
-      <li><strong>c) Falta comprobar <code>f == NULL</code> y modo <code>"r"</code>:</strong> no se comprueba si <code>fopen</code> devuelve <code>NULL</code> antes de usar <code>f</code>, y se abre en modo solo lectura (<code>"r"</code>) cuando se intenta escribir con <code>fprintf</code> (debería abrirse con <code>"w"</code> o <code>"a"</code>).</li>
-      <li><strong>d) Imprime <code>2.0 - 2.5</code>:</strong> en <code>r1</code> primero se evalúa la división entera <code>5 / 2 = 2</code> y luego el <em>cast</em> lo convierte a <code>2.0</code>; en <code>r2</code>, <code>(float)x</code> convierte <code>x</code> a <code>5.0f</code> antes de dividir entre <code>2</code>, obteniendo <code>2.5</code>.</li>
-      <li><strong>e) Imprime <code>12 8</code>:</strong> <code>p = v + 2</code> apunta a <code>v[2]</code> (<code>12</code>) y <code>*(p - 1)</code> retrocede una posición hasta <code>v[1]</code> (<code>8</code>).</li>
-      <li><strong>f) Memoria dinámica (<code>malloc</code> y <code>free</code>):</strong> en la reserva se pide <code>malloc(n)</code> (5 bytes) en lugar de <code>n * sizeof(int)</code>, provocando desbordamiento al escribir <code>n</code> enteros; falta comprobar si <code>p == NULL</code> antes de usarlo; y tras <code>free(p)</code> conviene asignar <code>p = NULL;</code> para evitar punteros colgantes.</li>
+      <li><strong>b) Falta comprobar <code>f == NULL</code> y modo <code>"r"</code>:</strong> no se comprueba si <code>fopen</code> devuelve <code>NULL</code> antes de usar <code>f</code>, y se abre en modo solo lectura (<code>"r"</code>) cuando se intenta escribir con <code>fprintf</code> (debería abrirse con <code>"w"</code> o <code>"a"</code>).</li>
+      <li><strong>c) Imprime <code>2.0 - 2.5</code>:</strong> en <code>r1</code> primero se evalúa la división entera <code>5 / 2 = 2</code> y luego el <em>cast</em> lo convierte a <code>2.0</code>; en <code>r2</code>, <code>(float)x</code> convierte <code>x</code> a <code>5.0f</code> antes de dividir entre <code>2</code>, obteniendo <code>2.5</code>.</li>
+      <li><strong>d) Imprime <code>12 8</code>:</strong> <code>p = v + 2</code> apunta a <code>v[2]</code> (<code>12</code>) y <code>*(p - 1)</code> retrocede una posición hasta <code>v[1]</code> (<code>8</code>).</li>
+      <li><strong>e) Memoria dinámica (<code>malloc</code> y <code>free</code>):</strong> en la reserva se pide <code>malloc(n)</code> (5 bytes) en lugar de <code>n * sizeof(int)</code>, provocando desbordamiento al escribir <code>n</code> enteros; falta comprobar si <code>p == NULL</code> antes de usarlo; y tras <code>free(p)</code> conviene asignar <code>p = NULL;</code> para evitar punteros colgantes.</li>
+      <li><strong>f) Serie vs. paralelo:</strong> la comunicación en serie envía los bits uno detrás de otro por una única línea de datos (menos cableado y mayor alcance), mientras que la paralela envía varios bits simultáneamente por hilos separados (mayor caudal a baja frecuencia, pero más cableado y mayor riesgo de desfases o interferencias).</li>
     </ul>
   </section>
 
